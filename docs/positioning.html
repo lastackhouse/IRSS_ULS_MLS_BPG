@@ -505,12 +505,41 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>As mentioned, the M400 only uses the new D-RTK 3 units. These units can be used both as a Base Station (i.e. a typical RTK setup) or as a rover (i.e. sort of like a Trimble, but georeferenced to the same base station as your drone).</p>
 <p>The D-RTK 3 offers two modes: Base Station and Rover Station. Press button 3 times to switch between modes. When flying the M400 with a D-RTK 3 as a base station, ensure it is in Base Station mode (green M) and that satellites received has reached &gt;30 (green). So you want double green.</p>
 </div>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:drtk3-modes"></span>
-<img src="Photos_and_figures/faq_fig5_DRTK3_modes.png" alt="D-RTK 3 operating modes and satellite colors." width="80%" />
-<p class="caption">
-Figure 6.1: D-RTK 3 operating modes and satellite colors.
-</p>
-</div>
+<table>
+<caption><span id="tab:drtk3-modes">Table 6.1: </span> D-RTK 3 operating modes and satellite colors.</caption>
+<thead>
+<tr class="header">
+<th>D-RTK 3 indicator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Green <strong>M</strong></td>
+<td>Base Station mode</td>
+</tr>
+<tr class="even">
+<td>Yellow-green <strong>M</strong></td>
+<td>Rover Station mode</td>
+</tr>
+<tr class="odd">
+<td>Blue <strong>M</strong></td>
+<td>Relay Station mode</td>
+</tr>
+<tr class="even">
+<td>Green satellite icon</td>
+<td>More than 30 satellites received</td>
+</tr>
+<tr class="odd">
+<td>Yellow-green satellite icon</td>
+<td>10 to 30 satellites received</td>
+</tr>
+<tr class="even">
+<td>Red satellite icon</td>
+<td>Fewer than 10 satellites received</td>
+</tr>
+</tbody>
+</table>
 <div class="rmdnote">
 <p>DJI’s M400 specification page lists both the D-RTK 3 Multifunctional Station and the D-RTK 2 Mobile Station as compatible RTK stations. The lab’s units are set up with the D-RTK 3, and the FAQ reflects that. Check with current firmware before planning to use a D-RTK 2 with the M400.</p>
 </div>

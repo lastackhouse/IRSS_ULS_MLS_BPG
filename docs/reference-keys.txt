@@ -3,14 +3,10 @@ tab:irss-kit
 tab:l3-table
 tab:density-targets
 fig:plot-buffer-fig
-fig:drtk3-modes
+tab:drtk3-modes
 tab:density-table
 tab:settings-table
-fig:faq-fig1
-fig:faq-fig2
-fig:faq-fig3
-fig:faq-fig4
-fig:faq-status
+tab:status-leds
 tab:terra-settings
 tab:orbis-specs
 fig:path-fig

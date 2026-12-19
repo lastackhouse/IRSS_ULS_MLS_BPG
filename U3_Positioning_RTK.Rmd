@@ -66,9 +66,16 @@ As mentioned, the M400 only uses the new D-RTK 3 units. These units can be used 
 The D-RTK 3 offers two modes: Base Station and Rover Station. Press button 3 times to switch between modes. When flying the M400 with a D-RTK 3 as a base station, ensure it is in Base Station mode (green M) and that satellites received has reached >30 (green). So you want double green.
 :::
 
-```{r drtk3-modes, echo=FALSE, out.width="80%", fig.cap="D-RTK 3 operating modes and satellite colors."}
-knitr::include_graphics("Photos_and_figures/faq_fig5_DRTK3_modes.png")
-```
+| D-RTK 3 indicator | Meaning |
+|---|---|
+| Green **M** | Base Station mode |
+| Yellow-green **M** | Rover Station mode |
+| Blue **M** | Relay Station mode |
+| Green satellite icon | More than 30 satellites received |
+| Yellow-green satellite icon | 10 to 30 satellites received |
+| Red satellite icon | Fewer than 10 satellites received |
+
+: (\#tab:drtk3-modes) D-RTK 3 operating modes and satellite colors.
 
 ::: {.rmdnote}
 DJI's M400 specification page lists both the D-RTK 3 Multifunctional Station and the D-RTK 2 Mobile Station as compatible RTK stations. The lab's units are set up with the D-RTK 3, and the FAQ reflects that. Check with current firmware before planning to use a D-RTK 2 with the M400.

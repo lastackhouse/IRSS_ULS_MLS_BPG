@@ -4,21 +4,17 @@ This chapter is the field-day procedure. It starts with the FAQ's setup and pre-
 
 ## Setting up the M400 for a flight (IRSS FAQ) {#setup-faq}
 
-Panel numbers in the FAQ text (for example "Figure 2.3" or "Figure 4C") refer to the numbered steps inside each figure: Figure 2 = arms, Figure 4 = L3 mounting.
+The FAQ refers to figures (for example "Figure 2.3" or "Figure 4C"). These were diagrams from the DJI manuals and are not reproduced here. Use the matching diagrams in the [M400 User Manual](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf) (legs, arms, battery) and the [Zenmuse L3 User Manual](https://dl.djicdn.com/downloads/Zenmuse_L3/20251104/Zenmuse_L3_User_Manual_v1.0_en.pdf) (mounting the L3).
 
 ### Removing from the case and attaching legs
 
-```{r faq-fig1, echo=FALSE, out.width="100%", fig.cap="Setting up the drone legs."}
-knitr::include_graphics("Photos_and_figures/faq_fig1_legs.png")
-```
+*Diagram: attaching the legs. See the [M400 User Manual](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf).*
 
 ::: {.rmdfaq}
 Attach legs (found in lid of the drone case) to the drone as shown, ensuring the legs are securely locked in place.
 :::
 
-```{r faq-fig2, echo=FALSE, out.width="100%", fig.cap="Securing the arms into position."}
-knitr::include_graphics("Photos_and_figures/faq_fig2_arms.png")
-```
+*Diagram: unfolding and locking the arms. See the [M400 User Manual](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf).*
 
 ::: {.rmdfaq}
 Once legs are attached, remove the drone from the case and turn over, placing carefully legs-down on a stable, flat surface. Remove the two arm braces (Figure 2.1, helpfully labelled front and rear) and swing arms into place (Figure 2.2; this is consistent with M300). Lock arms securely (Figure 2.3; drone will not take off if locks are not secure). Spread propellers gently (Figure 2.4) and remove the cap protecting the drone LiDAR sensor (Figure 2.5).
@@ -28,9 +24,7 @@ Once legs are attached, remove the drone from the case and turn over, placing ca
 
 ### Inserting the battery (TB100)
 
-```{r faq-fig3, echo=FALSE, out.width="100%", fig.cap="Inserting the battery."}
-knitr::include_graphics("Photos_and_figures/faq_fig3_battery.png")
-```
+*Diagram: inserting the TB100 battery at an angle. See the [M400 User Manual](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf).*
 
 ::: {.rmdfaq}
 First remove the small cover over the battery port (inside the battery socket of the drone). Unlike the M300, only 1 battery is used at a time. DJI recommends always placing the battery into the drone at a slight angle as shown above; do not place straight down.
@@ -48,9 +42,7 @@ Unlike the L1 and L2 with the M300, the L3 attachment has a mount to slide the u
 If L3 gets stuck while mounting, try to press down on the side button that loosens the cap (Figure 4C) and gently maneuver the internal slot so that the bar connecting the L3 to the gimbal is horizontal. This should happen easily with the side button pressed; **do not force this**.
 :::
 
-```{r faq-fig4, echo=FALSE, out.width="75%", fig.cap="Mounting the L3 (from the DJI Zenmuse L3 manual): B, inserting the CFexpress card and removing the caps; C, attaching the L3 to the gimbal connector and locking it."}
-knitr::include_graphics("Photos_and_figures/faq_fig4_L3_mount.png")
-```
+*Diagram: inserting the CFexpress card, removing the caps, and mounting and locking the L3. See the [Zenmuse L3 User Manual](https://dl.djicdn.com/downloads/Zenmuse_L3/20251104/Zenmuse_L3_User_Manual_v1.0_en.pdf).*
 
 ## Aircraft status indicators (IRSS FAQ) {#status-faq}
 
@@ -58,9 +50,20 @@ knitr::include_graphics("Photos_and_figures/faq_fig4_L3_mount.png")
 The following are the aircraft status indicators from DJI.
 :::
 
-```{r faq-status, echo=FALSE, out.width="100%", fig.cap="M400 aircraft status indicators (DJI)."}
-knitr::include_graphics("Photos_and_figures/faq_status_indicators.png")
-```
+| LED pattern | Meaning |
+|---|---|
+| Red, yellow and green alternately | Powering on and running self-diagnostic tests |
+| Yellow four times | Warming up |
+| Green, slowly | GNSS enabled |
+| Green twice, repeatedly | Vision systems enabled |
+| Yellow, slowly | GNSS and vision systems disabled (ATTI mode) |
+| Yellow, quickly | **Warning:** remote controller signal lost |
+| Red, slowly | **Warning:** takeoff disabled (for example low battery); check the prompt in DJI Pilot 2 |
+| Red, quickly | **Warning:** critically low battery |
+| Solid red | **Warning:** critical error |
+| Red and yellow alternately | **Warning:** compass calibration required |
+
+: (\#tab:status-leds) M400 aircraft status indicator meanings, summarized from the M400 User Manual. See the manual for the full description.
 
 ## Pre-flight procedures (IRSS FAQ) {#preflight-faq}
 

@@ -36,5 +36,4 @@ browseURL("docs/index.html")
 ## About the FAQ content
 
 Part I includes the IRSS *M400 and L3 Working Document & FAQ* as written, in boxes styled `.rmdfaq`.
-The figures in `Photos_and_figures/faq_*.png` come from that document, and most are taken from DJI manuals.
-Check their licensing before making the repository public.
+DJI manual diagrams from the FAQ are not included; the text points readers to the DJI user manuals instead.
