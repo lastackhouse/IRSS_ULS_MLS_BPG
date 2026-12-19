@@ -1,0 +1,68 @@
+# References and Resources {#references}
+
+## ULS (drone) resources
+
+### Manufacturer documentation
+
+- IRSS internal: *M400 and L3 Working Document & FAQ* (the source of the FAQ sections in Part I)
+- DJI: [Matrice 400 User Manual v1.0](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf) and [Zenmuse L3 User Manual v1.0](https://dl.djicdn.com/downloads/Zenmuse_L3/20251104/Zenmuse_L3_User_Manual_v1.0_en.pdf)
+- DJI Matrice 400: [specifications](https://enterprise.dji.com/matrice-400/specs) and [FAQ](https://enterprise.dji.com/matrice-400/faq)
+- DJI Zenmuse L3: [specifications](https://enterprise.dji.com/zenmuse-l3/specs) and [FAQ](https://enterprise.dji.com/zenmuse-l3/faq)
+- DJI D-RTK 3 Multifunctional Station: [specifications](https://enterprise.dji.com/d-rtk-3/specs) and [support](https://www.dji.com/support/product/d-rtk-3)
+- DJI Terra: [product page, release notes and downloads](https://enterprise.dji.com/dji-terra)
+- DJI Enterprise: [Complete PPK workflow for DJI Enterprise drones](https://enterprise-insights.dji.com/blog/ppk-post-processed-kinematics-workflow)
+
+### Regulations and geodesy (Canada)
+
+- Transport Canada: [2025 summary of changes to Canada's drone regulations](https://tc.canada.ca/en/aviation/drone-safety/2025-summary-changes-canada-drone-regulations)
+- NAV CANADA: [NAV Drone](https://www.navcanada.ca/en/flight-planning/drone-flight-planning.aspx)
+- Natural Resources Canada: [CSRS-PPP online service](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp.php) and [GPS·H height transformation](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/gpsh.php)
+
+### Software
+
+- Roussel, J.-R., Auty, D., et al. *lidR: Airborne LiDAR Data Manipulation and Visualization for Forestry Applications.* [The lidR book](https://r-lidar.github.io/lidRbook/)
+- [CloudCompare](https://www.cloudcompare.org/): point cloud viewing, registration and comparison
+- [PDAL](https://pdal.io/): point cloud format conversion and pipelines
+
+### Selected literature
+
+- King, J., Waite, O., et al. *Guidelines and Procedures for Drone Based Phenotyping in Forest Research Trials.* [https://owaite.github.io/GenomeBC_BPG/](https://owaite.github.io/GenomeBC_BPG/). This guide follows its structure.
+- White, J.C., Wulder, M.A., et al. (2013). *A best practices guide for generating forest inventory attributes from airborne laser scanning data using an area-based approach.* Canadian Forest Service, Information Report FI-X-010.
+
+
+
+## MLS (FARO Orbis) resources
+
+### Manufacturer documentation
+
+- FARO: [Orbis Mobile Laser Scanner product page](https://www.faro.com/en/Products/Hardware/FARO-Orbis-Mobile-Laser-Scanner)
+- FARO: [Orbis Premium tech sheet](https://www.faro.com/en/Resource-Library/Tech-Sheet/Accuracy-and-Versatility-with-Orbis-Premium-Mobile-Scanner)
+- FARO: [Introducing FARO Orbis Premium](https://www.faro.com/en/Resource-Library/Article/Introducing-FARO-Orbis-Premium)
+- FARO Knowledge Base: [FARO Connect overview](https://knowledge.faro.com/Software/FARO_Connect/Connect/FARO_Connect_Overview)
+- FARO Knowledge Base: [Release notes for FARO Connect](https://knowledge.faro.com/Software/FARO_Connect/Connect/Release_Notes_for_FARO_Connect)
+- FARO Knowledge Base: [Importing Orbis and GeoSLAM scanner data (SCENE)](https://knowledge.faro.com/Software/FARO_SCENE/SCENE/Importing_Orbis_and_GeoSLAM_Scanner_Data)
+- FARO Knowledge Base: [Processing Orbis and GeoSLAM scanner data (SCENE)](https://knowledge.faro.com/Software/FARO_SCENE/SCENE/Processing_Orbis_and_GeoSLAM_Scanner_Data)
+- FARO Knowledge Base: [Registering FARO Orbis scans (SCENE)](https://knowledge.faro.com/Software/FARO_SCENE/SCENE/Registering_FARO_Orbis_Scans)
+- FARO Knowledge Base: [Processing and registration settings in SCENE](https://knowledge.faro.com/Software/FARO_SCENE/SCENE/Processing_Scans_in_SCENE)
+- FARO Knowledge Base: [FARO Orbis Premium best practices](https://knowledge.faro.com/Hardware/Orbis/Orbis/FARO_Orbis_Premium_Best_Practices)
+- FARO Academy: [Orbis–SCENE registration course](https://learn.faro.com/course/info.php?id=1340)
+- FARO Orbis Mobile Scanner and Datalogger User Manual (download from the FARO Knowledge Base)
+
+### Geodesy (Canada)
+
+- Natural Resources Canada: [CSRS-PPP](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp.php) and [GPS·H](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/gpsh.php)
+
+### Software
+
+- [lidR book](https://r-lidar.github.io/lidRbook/)
+- [CloudCompare](https://www.cloudcompare.org/)
+- [PDAL](https://pdal.io/)
+- 3DFin, FSCT and TreeQSM: open-source tools for tree segmentation and stem modelling from TLS/MLS
+
+### Selected literature
+
+- Comparative tests of second-generation handheld SLAM systems, including the FARO Orbis: *Sensors* 2025, 25(8), 2488. [https://www.mdpi.com/1424-8220/25/8/2488](https://www.mdpi.com/1424-8220/25/8/2488)
+- King, J., Waite, O., et al. *Guidelines and Procedures for Drone Based Phenotyping in Forest Research Trials.* [https://owaite.github.io/GenomeBC_BPG/](https://owaite.github.io/GenomeBC_BPG/). This guide follows its structure.
+
+
+

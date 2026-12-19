@@ -1,0 +1,45 @@
+---
+title: "IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium"
+site: bookdown::bookdown_site
+output:
+  bookdown::gitbook
+documentclass: book
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      fig.align = "center", out.width = "90%")
+```
+
+# IRSS Best Practices for UAV and Mobile Laser Scanning {-}
+
+```{r cover, echo=FALSE, out.width="100%", eval=file.exists("Photos_and_figures/cover.png")}
+# Add a cover image as Photos_and_figures/cover.png and it will appear here automatically.
+knitr::include_graphics("Photos_and_figures/cover.png")
+```
+
+Date last updated: `r Sys.Date()`
+
+Integrated Remote Sensing Studio (IRSS), Faculty of Forestry, University of British Columbia, 2424 Main Mall, Vancouver, BC V6T 1Z4, Canada.
+
+## About this guide {-}
+
+This is the IRSS lab's working guide for collecting and processing laser scanning data in forest plots with the lab's equipment:
+
+- **Part I – the DJI Matrice 400 (M400) with the Zenmuse L3.** It is built around the lab's *M400 and L3 Working Document & FAQ*. FAQ text is kept as written in boxes marked **From the IRSS M400 & L3 Working Document / FAQ**, and the surrounding sections add background on positioning, flight planning, DJI Terra processing and R quality checks.
+- **Part II – the FARO Orbis Premium** handheld SLAM scanner: walking paths, georeferencing, field procedures, processing in FARO SCENE (and Connect), and stem and DBH extraction in R.
+- **Part III – integration** of ULS and MLS, data management and checklists.
+
+It is a **living document**: when you learn something in the field, add it (Chapter \@ref(irss-notes) explains how).
+
+::: {.rmdwarning}
+DJI and FARO update firmware and software often. Menu names and default values were checked against the software versions in Table \@ref(tab:versions). Read the release notes before each field trip and update the table.
+:::
+
+```{r versions, echo=FALSE}
+versions <- data.frame(
+  Component = c("DJI Terra", "FARO Connect", "FARO SCENE"),
+  `Version used` = c("5.3.x (checked Dec 2026)", "2026.0 (checked Dec 2026)", "2026.0.x (checked Dec 2026)"),
+  check.names = FALSE)
+knitr::kable(versions, caption = "Software and firmware versions this guide was written against. Update for each field trip.")
+```

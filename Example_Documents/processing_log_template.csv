@@ -1,0 +1,1 @@
+plot_id,date,mission_folder,terra_version,pos_method_rtk_ppk,base_coords_used,density_setting,effective_range_m,optimize_accuracy_yn,smooth_yn,output_crs,vertical_datum,output_file,quality_report_ok_yn,operator,notes

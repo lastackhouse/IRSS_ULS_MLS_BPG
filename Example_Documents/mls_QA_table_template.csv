@@ -1,0 +1,1 @@
+plot_id,date,n_checkpoints,rmse_h_m,rmse_v_m,dtm_mean_diff_vs_uls_m,dtm_sd_diff_vs_uls_m,n_field_trees,detection_rate,dbh_bias_cm,dbh_rmse_cm,pos_rmse_m,notes

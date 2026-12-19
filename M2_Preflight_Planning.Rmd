@@ -1,0 +1,103 @@
+# MLS Preflight Planning {#mls-preflight}
+
+## Define what each plot needs
+
+| Objective | What MLS must deliver | Implications for capture |
+|---|---|---|
+| Stem map and DBH | Every stem seen from several sides at 1 to 2 m height | Walk within about 5 to 8 m of every stem; loops inside the plot; avoid long out-and-back passes |
+| Stem form, taper, volume (QSM) | Stems visible as high as possible | Flash scans in gaps; scanner raised on a monopod; leaf-off for deciduous stands |
+| Understory and regeneration | Low vegetation and small stems | Slow walking; dense path; consider thinning to 5 to 10 mm only at the analysis stage |
+| Canopy (fusion with ULS) | Lower crowns and a DTM to co-register with ULS | Include some open patches and long-range features; keep reference points in common with ULS |
+| Repeat measurement | Same coverage as the baseline | Reuse the same path, start point and reference points |
+
+FARO suggests choosing the processed point density by purpose: about 2 mm for detailed drawings, 10 mm for as-built layouts and 50 mm for general 3D context. For stems and DBH keep the full-density cloud (or at most 5 mm thinning). For canopy fusion, 1 to 2 cm is usually enough.
+
+## Plot extent and buffer
+
+Scan **past the plot boundary**:
+
+- Stems near the edge must be seen from the outside as well as the inside, or their cross-sections are only half-circles and DBH fits are biased.
+- Edge trees must be correctly identified as in or out.
+- Co-registration with ULS needs overlap and structure around the plot.
+
+::: {.rmdsetting}
+We scan the plot **plus a 5 to 10 m buffer**. For a 11.28 m radius plot (0.04 ha) the scanned area is about 16 to 21 m in radius. For a 17.84 m radius plot (0.1 ha) it is about 23 to 28 m.
+:::
+
+## Walking path design
+
+The SLAM algorithm works best when it repeatedly sees the same features from different positions and when the path closes on itself. Prefer **loops over out-and-back passes**, and pass every stem within a few metres.
+
+```{r path-fig, echo=FALSE, fig.cap="Recommended walking paths. Left: circular plot with a perimeter loop outside the boundary and a figure-8 through the centre. Right: square or rectangular plot with a serpentine path (lanes 8 to 10 m apart) closed by a perimeter loop. Stars: Flash scan positions. Triangles: reference points (surveyed markers).", fig.width=10, fig.height=5, out.width="100%"}
+par(mfrow = c(1, 2), mar = c(1, 1, 3, 1))
+th <- seq(0, 2 * pi, length.out = 300)
+
+## Circular plot
+r <- 11.28; rb <- r + 4
+plot(NA, xlim = c(-24, 24), ylim = c(-24, 24), asp = 1, axes = FALSE, xlab = "", ylab = "",
+     main = "Circular plot (r = 11.28 m)")
+polygon(r * cos(th), r * sin(th), col = adjustcolor("forestgreen", 0.2), border = "darkgreen", lwd = 2)
+set.seed(4); n <- 28; a <- runif(n, 0, 2 * pi); d <- sqrt(runif(n)) * (r + 6)
+points(d * cos(a), d * sin(a), pch = 21, bg = "sienna", cex = 0.9)
+# start / end in an opening
+sx <- -20; sy <- -20
+lines(c(sx, -rb * cos(pi / 4)), c(sy, -rb * sin(pi / 4)), col = "steelblue", lwd = 2, lty = 2)
+lines(rb * cos(th + 5 * pi / 4), rb * sin(th + 5 * pi / 4), col = "steelblue", lwd = 2)
+t8 <- seq(0, 2 * pi, length.out = 300)
+lines(0.75 * r * sin(t8), 0.75 * r * sin(t8) * cos(t8), col = "steelblue", lwd = 2)
+points(sx, sy, pch = 15, cex = 1.6, col = "black"); text(sx, sy - 2.5, "start / end\n(initialize here)", cex = 0.7)
+points(0, 0, pch = 8, cex = 1.8, col = "darkorange", lwd = 2)
+points(r * cos(c(0, pi / 2, pi, 3 * pi / 2)), r * sin(c(0, pi / 2, pi, 3 * pi / 2)), pch = 8, cex = 1.4, col = "darkorange", lwd = 2)
+rp <- (r + 7) * cbind(cos(c(0.3, 2.3, 4.2)), sin(c(0.3, 2.3, 4.2)))
+points(rp, pch = 17, cex = 1.5, col = "purple")
+
+## Square plot
+L <- 40
+plot(NA, xlim = c(-32, 30), ylim = c(-35, 30), asp = 1, axes = FALSE, xlab = "", ylab = "",
+     main = "Square plot (40 × 40 m)")
+rect(-L / 2, -L / 2, L / 2, L / 2, col = adjustcolor("forestgreen", 0.2), border = "darkgreen", lwd = 2)
+set.seed(7); points(runif(70, -25, 25), runif(70, -25, 25), pch = 21, bg = "sienna", cex = 0.8)
+b <- L / 2 + 5
+# perimeter loop outside the plot boundary
+rect(-b, -b, b, b, border = "steelblue", lwd = 2)
+# serpentine lanes inside, connected to the perimeter at top and bottom
+lanes <- seq(-L / 2 + 4, L / 2 - 4, length.out = 5)
+for (i in seq_along(lanes)) {
+  lines(rep(lanes[i], 2), c(-b, b), col = "steelblue", lwd = 2)
+}
+lines(c(-b - 4, -b), c(-b - 4, -b), col = "steelblue", lwd = 2, lty = 2)
+points(-b - 4, -b - 4, pch = 15, cex = 1.6); text(-b - 2, -b - 7, "start / end", cex = 0.7)
+points(c(0, -L / 2, L / 2, -L / 2, L / 2), c(0, -L / 2, -L / 2, L / 2, L / 2), pch = 8, cex = 1.4, col = "darkorange", lwd = 2)
+points(c(-b, b, 0, b), c(0, b, -b, -b), pch = 17, cex = 1.5, col = "purple")
+```
+
+### Rules of thumb
+
+1. **Start and end in an open, feature-rich spot** next to the plot, for example a road edge, landing or a gap with a few large stems or a parked vehicle in view. Avoid starting in dense, uniform regeneration where every view looks the same.
+2. **Close loops often.** FARO recommends circular loops instead of retracing steps, and says more frequent loop closures improve accuracy.
+3. **Keep stems within about 5 to 8 m of the path.** In dense stands use lanes 6 to 8 m apart. In open stands, 10 to 12 m.
+4. **Walk the perimeter outside the plot boundary**, so edge trees are seen from outside.
+5. **Turn smoothly.** Do not spin in place. Sharp rotations make SLAM less stable.
+6. **Plan Flash scans** at the plot centre and at 2 to 4 positions on the edge, or wherever you want TLS-like detail (large trees, stems used for checking DBH).
+7. **Limit scan length.** The manual advises splitting surveys over about 30 min. In forest we keep each scan under about **15 min** and split large plots into overlapping scans, each with its own loops and reference points.
+
+## Season, phenology and site conditions
+
+- **Leaf-off** in deciduous and mixed stands gives the best stem visibility and the cleanest DBH fits. Conifer stands can be scanned all year (temperature allowing).
+- **Understory:** dense shrubs (salal, salmonberry, devil's club) hide stems at 1.3 m. Where you are allowed to, brush a **narrow walking lane** along the planned path a day ahead. Never cut plot vegetation that is being measured.
+- **Wind:** branches and small stems moving in wind blur the cloud, and SLAM has to cope with a "moving" environment. Scan in **light wind** (leaves rustling but branches still, below about 15 to 20 km/h at ground level in the stand).
+- **Rain and wet foliage:** FARO advises against using the Orbis in rain or wet conditions. Droplets and wet leaves also add noise. Wait for the canopy to drip dry.
+- **People and animals:** moving objects confuse SLAM. Keep other crew members **out of the scan area or at least 20 m from the operator**, or have them stand still behind trees.
+
+## Crew
+
+A two-person crew works well:
+
+| Role | Tasks |
+|---|---|
+| **Scanner operator** | Initializes, walks the path, takes Flash scans and reference points in Stream, watches the live trajectory |
+| **Plot technician / surveyor** | Marks the path ahead, sets and surveys reference points, keeps out of the scan, records the field log, measures check DBHs |
+
+## Campaign plan template
+
+The `Example_Documents/` folder has a campaign plan with these fields: plot list and shapes; path design per plot; Flash scan positions; reference point layout and survey method; CRS; crew; schedule; battery and data plans; safety plan.

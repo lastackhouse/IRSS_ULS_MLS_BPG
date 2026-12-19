@@ -1,0 +1,32 @@
+# Introduction
+
+## ULS and MLS in forest plots
+
+- **ULS (drone LiDAR, M400 + L3)** covers plots and their surroundings from above: canopy height and cover, crowns, the terrain under the canopy, and change between surveys.
+- **MLS (FARO Orbis Premium)** walks through each plot: stem positions, DBH, stem form, understory and woody debris, and a 3D check of field stem maps.
+
+ULS sees crowns well but stems poorly under dense canopy; MLS sees stems well but upper crowns poorly. Collected to the same standards, they can be fused (Chapter \@ref(integration)).
+
+## How to use this guide
+
+1. **New to the M400?** Read Chapter \@ref(uls-equipment), then the FAQ sections on setup (Section \@ref(setup-faq)), pre-flight procedures (Section \@ref(preflight-faq)) and D-RTK 3 units (Section \@ref(drtk3-faq)).
+2. **Planning a field trip:** Chapters \@ref(uls-preflight) to \@ref(flight-planning) for ULS, and \@ref(mls-preflight) to \@ref(georef) for MLS. Do the FAQ's day-before checklist (Section \@ref(day-before-faq)).
+3. **In the field:** Chapters \@ref(uls-field-ops) and \@ref(mls-field-ops), and the checklists in Chapter \@ref(checklists).
+4. **Back in the lab:** DJI Terra (Chapter \@ref(terra)), SCENE (Chapter \@ref(processing)), and the R quality checks (Chapters \@ref(uls-qaqc) and \@ref(mls-qaqc)).
+
+## Key recommendations at a glance
+
+::: {.rmdsetting}
+**M400 + L3**
+
+- Do the day-before checks: everything charged, flight plans loaded with the basemap cached, CFexpress card backed up and wiped, firmware updated (**update all firmware**).
+- Set up the D-RTK 3 in **Base Station mode (green M)** with **> 30 satellites (green)**, in an open, high spot. Let it run **≥ 20 min** before the first flight, and log its DAT files for PPK.
+- Fly 350 kHz, linear scan, 16 returns, 5–6 m/s (or 8 m/s to save battery), > 70% overlap, elevation optimization off, DSM terrain follow (WGS84 ellipsoidal DSM).
+- Process in DJI Terra to LAS 1.4 in the project CRS, with smoothing off.
+
+**FARO Orbis Premium**
+
+- Initialize in an open, feature-rich spot; walk slowly; close loops; keep scans under about 15 min.
+- Take Flash scans at the plot centre and edges, and record at least 3 or 4 reference points on surveyed markers.
+- Process in SCENE, georeference with surveyed points (rigid first), and check against field DBH and the ULS DTM.
+:::

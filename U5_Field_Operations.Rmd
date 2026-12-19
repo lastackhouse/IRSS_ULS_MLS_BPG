@@ -1,0 +1,196 @@
+# ULS Field Operations {#uls-field-ops}
+
+This chapter is the field-day procedure. It starts with the FAQ's setup and pre-flight sections, followed by the full day sequence. A printable version is in Chapter \@ref(checklists).
+
+## Setting up the M400 for a flight (IRSS FAQ) {#setup-faq}
+
+Panel numbers in the FAQ text (for example "Figure 2.3" or "Figure 4C") refer to the numbered steps inside each figure: Figure 2 = arms, Figure 4 = L3 mounting.
+
+### Removing from the case and attaching legs
+
+```{r faq-fig1, echo=FALSE, out.width="100%", fig.cap="Setting up the drone legs."}
+knitr::include_graphics("Photos_and_figures/faq_fig1_legs.png")
+```
+
+::: {.rmdfaq}
+Attach legs (found in lid of the drone case) to the drone as shown, ensuring the legs are securely locked in place.
+:::
+
+```{r faq-fig2, echo=FALSE, out.width="100%", fig.cap="Securing the arms into position."}
+knitr::include_graphics("Photos_and_figures/faq_fig2_arms.png")
+```
+
+::: {.rmdfaq}
+Once legs are attached, remove the drone from the case and turn over, placing carefully legs-down on a stable, flat surface. Remove the two arm braces (Figure 2.1, helpfully labelled front and rear) and swing arms into place (Figure 2.2; this is consistent with M300). Lock arms securely (Figure 2.3; drone will not take off if locks are not secure). Spread propellers gently (Figure 2.4) and remove the cap protecting the drone LiDAR sensor (Figure 2.5).
+
+**IMPORTANT: KEEP TRACK OF WHERE ARM BRACES AND LIDAR SENSOR CAP ARE PLACED WHILE DRONE IS IN USE. PUT THESE BACK ON FIRST WHEN PACKING DRONE BACK UP.**
+:::
+
+### Inserting the battery (TB100)
+
+```{r faq-fig3, echo=FALSE, out.width="100%", fig.cap="Inserting the battery."}
+knitr::include_graphics("Photos_and_figures/faq_fig3_battery.png")
+```
+
+::: {.rmdfaq}
+First remove the small cover over the battery port (inside the battery socket of the drone). Unlike the M300, only 1 battery is used at a time. DJI recommends always placing the battery into the drone at a slight angle as shown above; do not place straight down.
+
+Flip the handle into place and ensure it clicks; drone will not take off if the handle isn't securely locked into place (sound familiar?).
+
+Press the button on the battery once, then long hold until the drone makes the standard trilling noise to turn the drone on (do this after mounting the L3, next section).
+:::
+
+### Mounting the L3
+
+::: {.rmdfaq}
+Unlike the L1 and L2 with the M300, the L3 attachment has a mount to slide the unit into position (Figure 4.2). Slide the sensor into position, then gently lift up and attach the sensor with red-to-red dots aligned. Slide the knob to lock the L3 into place, with the dots now showing red-to-white alignment.
+
+If L3 gets stuck while mounting, try to press down on the side button that loosens the cap (Figure 4C) and gently maneuver the internal slot so that the bar connecting the L3 to the gimbal is horizontal. This should happen easily with the side button pressed; **do not force this**.
+:::
+
+```{r faq-fig4, echo=FALSE, out.width="75%", fig.cap="Mounting the L3 (from the DJI Zenmuse L3 manual): B, inserting the CFexpress card and removing the caps; C, attaching the L3 to the gimbal connector and locking it."}
+knitr::include_graphics("Photos_and_figures/faq_fig4_L3_mount.png")
+```
+
+## Aircraft status indicators (IRSS FAQ) {#status-faq}
+
+::: {.rmdfaq}
+The following are the aircraft status indicators from DJI.
+:::
+
+```{r faq-status, echo=FALSE, out.width="100%", fig.cap="M400 aircraft status indicators (DJI)."}
+knitr::include_graphics("Photos_and_figures/faq_status_indicators.png")
+```
+
+## Pre-flight procedures (IRSS FAQ) {#preflight-faq}
+
+::: {.rmdfaq}
+**What should be checked before every flight?**
+
+**Aircraft**
+
+- Inspect propellers for damage
+    - Backup propellers can be found in the lid of the M400 case in a covered foam slot (insert picture)
+- Verify arm locks are secure
+    - **Drone will not allow takeoff if arm locks or leg locks are not secure**
+- Verify batteries are activated on DJI Pilot
+    - **Drone will not allow takeoff if battery is not activated**; for ANY NEW BATTERIES, follow the instructions onscreen for activation (requires wifi connection, cannot be done in the field without Starlink)
+    - As of 06-01-2026, all 3 batteries are activated
+- Confirm battery health
+- Check firmware versions
+    - Drone requires wifi to update firmware
+- Confirm SD card availability
+    - Note: for the L3, a specific SD card is required. Ensure you have both the heavy-duty CFexpress Type-B memory card loaded
+    - If you are using the field laptop while away, ensure you have the adapter for the CFexpress memory card (with a USB port)
+
+**Sensor**
+
+- Verify Zenmuse L3 is securely mounted
+- Confirm storage capacity
+- Verify sensor recognition in DJI Pilot
+- Verify CFexpress card is inserted
+
+**RTK**
+
+- Ensure RTK has been running for at least 20 minutes to optimize satellite collection
+- Best practice: place RTK in open, high-elevation, unobstructed area
+    - Open clearing on a hill > dense-canopy valley bottom
+- Ensure RTK is connected in Base Station mode (green light)
+    - Yellow light indicates RTK is in Rover mode; must be switched to Base Station mode for drone flights if using
+- **Important: the M400 can only connect to the D-RTK 3 units(below). Ensure you have at least one D-RTK 3 to fly with the M400 instead of the older D-RTK 2 units**
+    - As of 06-01-2026, both D-RTK units are linked to the M400 controller in DJI Pilot and are recognized for flights
+:::
+
+See Section \@ref(drtk3-faq) for D-RTK 3 modes and status lights.
+
+
+## Crew roles
+
+| Role | Responsibilities |
+|---|---|
+| **Pilot in command (PIC)** | Flight safety, regulatory compliance, launching and monitoring missions, final go/no-go calls |
+| **Visual observer (VO)** | Keeps watch on the aircraft and airspace, especially where the canopy blocks the PIC's view |
+| **Ground / base operator** | Base station setup and logging, checkpoint survey, battery rotation, data offload and backup, field log |
+
+On small crews the VO also runs the base. The PIC should never be the person doing data management during a flight.
+
+## Day-of sequence
+
+1. **Morning briefing:** weather (wind at canopy height, precipitation, Kp index), NOTAMs, plot order, roles, emergency plan.
+2. **Set up the base station** first (Chapter \@ref(positioning)). It needs time to log, and with PPP every extra minute helps. Record:
+    - station ID and pin ID
+    - antenna height and how it was measured (slant or vertical, to which reference)
+    - start time
+    - coordinates entered and their source.
+3. **Lay out and survey checkpoint targets** while the base logs.
+4. **Assemble the aircraft:** propellers, payload on the correct gimbal port, batteries. Check the payload lens and LiDAR window are clean (use a soft lens cloth; never touch the window with bare fingers).
+5. **Power on** in this order: controller, then aircraft. Wait for the payload self-check.
+    - The L3 needs no warm-up. Take off once RTK is FIX.
+6. **Pre-flight checks in DJI Pilot 2:**
+    - RTK status is **FIX**, with cm-level accuracy shown
+    - payload settings (scan mode, returns, sampling rate, RGB) match the plan
+    - route loaded, altitude and safe takeoff altitude correct
+    - **return-to-home altitude** above the tallest tree plus 20 m
+    - obstacle avoidance set as your operating procedures require
+    - CFexpress Type B card inserted, with room.
+7. **Fly the mission.** Watch the live point cloud view for gaps, RTK status and battery level.
+8. **After landing:**
+    - do not power off the payload until the data has finished writing (the payload indicator stops blinking)
+    - check that the mission folder contains the expected files (Section \@ref(raw-files)).
+9. **Swap batteries** and continue with the next plot.
+10. **End of day:** stop base logging last, offload all data, run two backups, and fill in the flight and base logs.
+
+## Battery management
+
+### TB100 batteries
+
+- One TB100 per flight. With quick-swap (within 45 s) the aircraft keeps running, so mission continuity and RTK FIX are kept.
+- The BS100 charges in about 45 min in fast mode at 220 V, or about 70 min at 110 V. With 3 to 4 batteries and a generator you can keep flying all day.
+- A TB100 weighs about 4.7 kg. Plan how to carry batteries to remote launch sites.
+
+### All batteries
+
+- In cold weather, keep batteries warm (in an insulated case or warming station) and above about 15 °C before takeoff. The self-heating function helps.
+- For storage over 10 days, discharge to the storage level (about 40 to 60%).
+- Log the cycle count. Retire batteries showing cell imbalance or swelling, or at the manufacturer's cycle limit.
+
+## Monitoring data quality in flight
+
+- **RTK:** if the status drops to FLOAT or single for more than a few seconds, note the time. If FIX is lost for much of the flight, plan to **reprocess with PPK** using the base log. Refly if PPK cannot recover it.
+- **Live point cloud:** look for gaps between lines, which suggest too little overlap or wind drift.
+- **Wind:** if crowns start to sway, pause and wait, or stop for the day. Point clouds blurred by wind cannot be fixed.
+- **IMU warnings:** if DJI Pilot 2 warns about IMU accuracy, finish the calibration segments, or fly a manual calibration before continuing.
+
+## Raw data files {#raw-files}
+
+Each mission writes a folder (named `DJI_YYYYMMDDHHMM_XXX_...`) to the L3's CFexpress Type B card. The file extensions depend on the payload and firmware version. The table lists the typical DJI LiDAR set; **check against our first L3 mission and update it.**
+
+| File type | Content | Required for Terra |
+|---|---|---|
+| `.LDR` / `.LDRT` (or similar) | Raw LiDAR point data | Yes |
+| `.IMU` | IMU data | Yes |
+| `.RTK` / `.RTB` / `.RTL` | GNSS / RTK observations and base data | Yes |
+| `.CLC` / `.CLI` | Calibration (internal and external parameters) | Yes |
+| `.RPT`, `.SIG` | Point cloud reconstruction and quality files | Yes |
+| `.JPG` | RGB photos for colourization | Optional (needed for colour) |
+| `.LDRT` / real-time cloud | Real-time sparse model | No |
+
+::: {.rmdwarning}
+**Never rename, move or delete files inside a mission folder.** Terra reads the folder as a unit and fails or loses accuracy if files are missing. Copy the **whole folder** and rename only the parent folder you store it in (for example `2026-07-14_PLOT017_L3/DJI_.../`).
+:::
+
+## Data offload and backup
+
+- Copy each CFexpress card (with the CFexpress USB adapter) to **two separate drives** (for example a laptop SSD and an external SSD) before reformatting the card. Check file counts and total sizes.
+- Copy the **D-RTK 3 DAT files**, or the base receiver's RINEX, for the field day into the same campaign folder.
+- Fill in the **flight log** (see `Example_Documents/`): plot ID, mission folder name, takeoff and landing times, battery IDs, RTK status, wind and weather, phenology, operator, issues.
+
+## Troubleshooting
+
+| Problem | Likely cause | Fix |
+|---|---|---|
+| RTK will not FIX | Base too close to obstructions, wrong RTK source, link out of range | Move the base to open sky; check the RTK service type; use relay mode or NTRIP; fly and process with PPK |
+| "IMU calibration incomplete" | Route edited, or mission stopped early | Re-run the calibration manually; do not trim calibration segments |
+| Large gaps in the point cloud | Wind drift, too little side overlap, low reflectivity (wet foliage) | Increase side overlap; fly when calmer and drier |
+| Payload not recognized | L3 not fully locked; firmware mismatch | Re-mount the L3 (dots red-to-white); update all firmware together |
+| Terra reports missing files | Files moved or renamed, or the card was removed before writing finished | Recover from the card if not reformatted. Otherwise refly |

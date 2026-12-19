@@ -1,0 +1,88 @@
+# MLS Field Operations {#mls-field-ops}
+
+## Before leaving for the plot
+
+- Charge all batteries (scanner/logger and phone). Carry a spare for every 2 h of scanning.
+- Check that Stream connects to the scanner and that firmware and app versions match.
+- Clear old data from the logger (after confirming it is backed up) so there is room.
+- Pack the field log, plot map with planned path, reference point coordinates and IDs, flagging, DBH tape and a cloth for the lens.
+
+## At the plot: setting up
+
+1. **Walk the path first** (the plot technician) and flag it if needed. Find the start/end spot and the reference point markers.
+2. Check the **plot centre stake**, and that tree tags face the planned path where possible.
+3. **Assemble** the scanner: attach the handle or monopod, then connect the data logger cable. Do not let the scanner tip over while attaching or removing parts.
+4. **Power on** and wait until the scanner's LED array is **green**.
+5. **Connect Stream** on the phone to the scanner's Wi-Fi.
+6. **Create a new scan** in Stream, named with the project convention (for example `PLOT017_20260714_S1`). Stream saves the name with the data.
+
+## Initialization
+
+1. Put the scanner on a **flat, stable surface**, such as the ground, a stump or the tailgate, in the open start area. The **scan head must be free to rotate**.
+2. Start the scan in Stream (or with the button). **Do not touch or move the scanner during initialization (about 15 s).** If it is disturbed, it goes back to standby and you must start again.
+3. Wait until Stream (or the LED) shows that scanning has started. Pick the scanner up smoothly.
+
+## Walking the path
+
+::: {.rmdsetting}
+- **Pace:** about 0.5 to 1 m/s, a slow walk. FARO warns that walking too fast can leave too few repeat views of features for processing.
+- **Posture:** hold the scanner upright and slightly forward, at chest to head height. Keep your head and body below the scan head, so you block as little of the view as possible.
+- **Smooth movement:** no sudden turns, swings or jolts. Turn your whole body gradually at corners.
+- **Watch Stream** for the live trajectory and point cloud. Stop and wait a moment if Stream warns about tracking.
+- **Narrow gaps and obstacles:** step over logs carefully. Where you must squeeze through dense regeneration, slow down and keep the scanner still; the head can stay still briefly at tight spots.
+- **Loops:** follow the planned path. Come back past earlier positions to close loops. End at the exact start spot.
+:::
+
+## Flash scans
+
+1. At each planned Flash position (plot centre and edges), stop.
+2. For the best result, **set the monopod on the ground** (or hold the scanner as still as possible).
+3. In Stream tap **Create Flash Scan**. Without Stream, press and hold the scanner button until the LED flashes green and the scanner beeps, then release.
+4. Stay **completely still for about 15 s** until the Flash scan is done.
+5. Write the Flash scan number and position in the field log (for example `F1 = plot centre`).
+
+## Reference points
+
+At each surveyed marker:
+
+1. Put the **scanner foot hole over the marker**, with the scanner upright.
+2. In Stream, add a **reference point**. Wait for confirmation.
+3. Note the order and IDs in the field log.
+4. Without Stream: hold the button until the LED flashes green, then walk at least 5 m before the next stop.
+
+## Ending the scan
+
+1. Walk back to the **exact start position**, the same spot and roughly the same heading.
+2. Put the scanner down on the same stable surface and **stop the scan** in Stream (or with the button). Keep it still until the scanner confirms the scan has ended.
+3. Note the end time and scan duration in the field log.
+
+## Data download and backup
+
+1. Connect a **USB flash drive** (exFAT, NTFS or FAT32) to the data logger.
+2. Download the scans. The **Data LED blinks orange** during transfer. **Do not remove the drive until it stops blinking.**
+3. Each scan is saved as a **ZIP archive named by its start date and time**, containing the **.geoslam** raw file and a **.params** file. Do not unzip or rename the files inside.
+4. At the end of the day, copy the archives to **two separate drives** and check file sizes.
+5. Optional: upload from Stream to **FARO Sphere XG** for cloud processing and quick review (internet needed). Flash scans are imported and aligned automatically.
+
+## Field log
+
+Record for each scan (template in `Example_Documents/`):
+
+- plot ID, scan name, logger ZIP name (date-time), operator
+- start and end times, duration, path type
+- Flash scan numbers and positions
+- reference points: order, IDs, marker type
+- weather (wind, precipitation, temperature), phenology
+- Stream warnings, anything unusual (people or animals in the scan, scanner bumped)
+- check DBHs measured (tree tag, DBH, notes).
+
+## Troubleshooting
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Initialization keeps restarting | Scanner moved or touched; surface not stable | Use a solid surface; keep hands off for the whole 15 s |
+| Stream shows a jumpy or broken trajectory | Walking too fast; sharp turns; uniform surroundings (dense regeneration); moving people | Slow down; return to a well-scanned area and pause; add loops; keep the crew still |
+| Scan very long (over 20 to 30 min) | Plot large or path too dense | Split into several overlapping scans, each with its own loops and reference points |
+| Doubled or "ghost" stems after processing | SLAM drift; no loop closure | Close more loops; use non-rigid georeferencing with well-spread reference points (Chapter \@ref(processing)) |
+| No colour in the cloud | Camera problem, or too dark under dense canopy | Check camera status in Stream; scan in brighter conditions; colour is not needed for structure |
+| Logger download fails | Drive format or capacity | Use an exFAT drive with space; wait for the LED before removing it |

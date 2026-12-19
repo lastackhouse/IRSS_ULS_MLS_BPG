@@ -1,0 +1,34 @@
+# IRSS Lab Notes {#irss-notes}
+
+## Lab resources
+
+| Resource | Location |
+|---|---|
+| Geoid model for converting DSMs to WGS84 ellipsoidal heights (terrain follow) | `\\frst-irss\ByProject\CanadaLayers\Canadian_geoid` |
+| M400 and L3 user manuals | [M400 User Manual v1.0](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf), [L3 User Manual v1.0](https://dl.djicdn.com/downloads/Zenmuse_L3/20251104/Zenmuse_L3_User_Manual_v1.0_en.pdf) |
+
+## Equipment status log
+
+Keep this table current: it answers the "is it activated / linked / updated?" questions before a trip.
+
+| Date | Item | Status |
+|---|---|---|
+| 06-01-2026 | TB100 batteries (3) | All 3 activated in DJI Pilot |
+| 06-01-2026 | D-RTK 3 units (2) | Both linked to the M400 controller in DJI Pilot and recognized for flights |
+
+## Open questions to test
+
+The FAQ flags several things the lab has not tested yet. Report results here and update the relevant chapter:
+
+- [ ] **Star-shaped scan mode** for terrain mapping under canopy, compared with linear (Section \@ref(flight-plan-faq))
+- [ ] **Real-Time Follow** in steep, densely vegetated terrain: how quickly it adjusts AGL, and whether it leaves artefacts in the data (Section \@ref(flight-plan-faq))
+- [ ] **Realistic M400 + L3 flight time** per TB100 at mapping speeds
+- [ ] **Raw L3 mission folder contents** (update the file table in Section \@ref(raw-files))
+- [ ] **D-RTK 2 compatibility** with the M400 on current firmware (Section \@ref(drtk3-faq))
+- [ ] Photo of the spare propeller slot in the M400 case (the FAQ has "insert picture")
+
+## Updating this guide
+
+1. Edit the `.Rmd` file for the chapter (FAQ content is in the boxes marked `::: {.rmdfaq}`).
+2. Rebuild with `bookdown::render_book("index.Rmd")` and check the result in `docs/`.
+3. Commit and push. GitHub Pages serves the `docs/` folder.

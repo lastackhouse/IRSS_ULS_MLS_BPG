@@ -1,0 +1,123 @@
+# Flight Planning in DJI Pilot 2 {#flight-planning}
+
+## Setting up a flight plan (IRSS FAQ) {#flight-plan-faq}
+
+::: {.rmdfaq}
+**Area route**
+
+You can upload a KML/KMZ file of your flight area, or you can select waypoints in Area Route.
+
+**Recommended flight parameters**
+
+Point density: 350 kHz (closest to the L2 at 240 kHz)
+
+Scanning mode: Linear
+
+- Star-shaped allegedly best for terrain mapping; has not been tested
+
+Return number: auto-sets to hexadeca (16 returns) but anything above 4 or 5 likely fine
+
+Flight speed: 5-6 m/s for very high accuracy, 8 m/s when balancing flight time and battery length
+
+Overlap: >70% (for orthomosaic acquisition)
+
+Elevation enhance: off (otherwise drone flies to a centerpoint and goes back and forth)
+
+**Terrain Follow**
+
+We recommend using terrain follow for best results. This requires a DSM/DEM of your study area, clipped to a section a little larger than needed so you can adjust the overlap of your flight plan.
+
+**What altitude should be used for AGL?**
+
+Altitude depends on project requirements. Lower altitude increases point density but reduces efficiency.
+
+If available, use a CHM to determine maximum canopy height of the area you are surveying to inform
+
+**What format do the DSMs need to be in for terrain follow?**
+
+DSMs need to be loaded in WGS 84 Ellipsoidal Height reference to avoid terrain discrepancies between the flight plan and the real-world terrain.
+
+A reference DEM to adjust to Ellipsoidal Height can be found in ByProject:
+
+`\\frst-irss\ByProject\CanadaLayers\Canadian_geoid`
+
+**Where can I find DSMs for my project?**
+
+- Project-dependent ALS coverage
+- BC LiDAR portal (some coverage)
+- BC DEM
+
+**Real-Time Follow**
+
+Real-time follow is a new feature on the M400 where the drone will adjust the AGL height based on what it is seeing as it flies, both terrain and vegetation. It is currently unclear how well the drone adjusts flight height as it flies; DJI essentially said "we don't know but if you use it let us know how it does". It uses waypoints to determine elevation, but may struggle in steep terrain or in areas of dense vegetation (so…where we work.)
+
+RTF can be very good in situations where no DEM/DSM can be found, but caution should be used as it is also unclear how quickly the drone will adjust its flight and if this will lead to artifacts in the data. Fly high and slow if using. Let us know how it goes, m'kay?
+:::
+
+The rest of this chapter adds background and detail to the FAQ settings.
+
+## How the parameters drive point density
+
+For a linear scanner flying straight lines, the average number of **emitted pulses** per square metre is roughly:
+
+$$
+\rho \approx \frac{PRR}{v \cdot W \cdot (1-s)}, \qquad W = 2 \cdot H \cdot \tan\left(\frac{FOV}{2}\right)
+$$
+
+where *PRR* is the pulse rate (pulses/s), *v* the ground speed (m/s), *W* the swath width (m), *H* the height above ground (m) and *s* the side overlap (fraction). With multiple returns, total point density over forest is typically 1.5 to 3 times the pulse density.
+
+<details>
+<summary>Click to show the code</summary>
+```{r density-fun}
+uls_density <- function(prr_khz, agl_m, speed_ms, side_overlap, fov_deg = 80) {
+  W   <- 2 * agl_m * tan((fov_deg / 2) * pi / 180)
+  rho <- (prr_khz * 1000) / (speed_ms * W * (1 - side_overlap))
+  data.frame(AGL_m = agl_m, speed_ms = speed_ms, side_overlap = side_overlap,
+             swath_m = round(W, 1), line_spacing_m = round(W * (1 - side_overlap), 1),
+             pulse_density_m2 = round(rho))
+}
+```
+</details>
+
+```{r density-table, echo=FALSE}
+g <- rbind(uls_density(350, c(60, 80, 100, 120), 6, 0.7),
+           uls_density(350, c(60, 80, 100, 120), 8, 0.7))
+names(g) <- c("AGL (m)", "Speed (m/s)", "Side overlap", "Swath (m)", "Line spacing (m)", "Pulse density (pulses/m²)")
+knitr::kable(g, caption = "Estimated L3 pulse density at 350 kHz, linear scan (80° FOV), 70% side overlap, flat terrain.")
+```
+
+## Point Cloud Task Output Estimate {#l3-estimate}
+
+For the L3, DJI Pilot 2 has a **Point Cloud Task Output Estimate** in the route settings. You enter the target reflectivity, altitude mode, speed, side overlap, sampling rate and scan mode, and it shows a density profile across the swath. Compare settings before applying them to the route. Choose a vegetation reflectivity setting for forest canopy, and check that the **lowest-density band** stays above your minimum target (Table \@ref(tab:density-targets)).
+
+## IRSS settings summary
+
+```{r settings-table, echo=FALSE}
+st <- data.frame(
+  Setting = c("Route type", "Collection type", "Sampling rate", "Scanning mode", "Returns",
+              "Speed", "Overlap", "Elevation optimization", "Efficiency mode", "Altitude",
+              "Altitude mode", "IMU calibration", "Photos", "Upon completion"),
+  `IRSS setting` = c("Area Route (import KML/KMZ or draw waypoints)", "Ortho Collection (LiDAR mapping)",
+                     "350 kHz", "Linear (star-shaped untested by the lab)",
+                     "16 (auto). Anything above 4–5 is likely fine; keep 16 for dense canopy",
+                     "5–6 m/s for very high accuracy; 8 m/s to balance flight time",
+                     ">70% (needed for orthomosaics)", "Off", "Off (lowers accuracy)",
+                     "Project-dependent; at least 30 m above the tallest canopy (use a CHM)",
+                     "DSM-based terrain follow (WGS84 ellipsoidal DSM); Real-Time Follow only with caution",
+                     "On (default)", "6K usually enough for colourization; 12K if the orthomosaic is a deliverable",
+                     "Return to home"),
+  check.names = FALSE)
+knitr::kable(st, caption = "IRSS M400 + L3 mission settings, following the FAQ.")
+```
+
+## Notes on specific settings
+
+**Scanning mode.** Linear (80° × 3°) gives an even, accurate grid. It is the best choice for the DTM and canopy surface, and for repeat surveys. Star-shaped (80° × 80°) balances penetration and accuracy and is suggested for dense forest, but the lab has not tested it yet. If you try it, fly a linear mission over the same area for comparison and report back.
+
+**Terrain follow.** Use a DSM that includes the canopy (from earlier ULS or ALS), not a bare-earth DTM, so the aircraft keeps its clearance over tall trees on ridges. Convert orthometric (CGVD2013) heights to WGS84 ellipsoidal heights with the geoid model in ByProject before loading. Some terrain-follow options can only be set after takeoff in DJI Pilot 2. Check the route in the 3D preview.
+
+**IMU calibration.** Leave **Calibrate IMU** on. DJI Pilot 2 adds acceleration segments at the start, the end and along the mission. Do not trim them, and leave room for them outside the area of interest (Figure \@ref(fig:plot-buffer-fig)).
+
+**Crosshatching.** In very dense stands, a second grid at 90° improves the ground and lower-canopy coverage. Duplicate the Area Route and add 90° to the course angle.
+
+**Repeat surveys.** Export the route as KMZ named by plot and settings (for example `PLOT_017_L3_100m_s70_v6.kmz`), and reuse it for every remeasurement.

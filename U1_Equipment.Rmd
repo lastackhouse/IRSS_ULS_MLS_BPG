@@ -1,0 +1,82 @@
+# (PART\*) Part I: UAV laser scanning with the M400 and Zenmuse L3 {-}
+
+# The M400 and Zenmuse L3 {#uls-equipment}
+
+::: {.rmdfaq}
+The purpose of this document is to provide a set of best practices for operating the DJI Matrice 400 RTK (M400) equipped with the Zenmuse L3 LiDAR sensor, based on operational experience, field deployments, and ongoing system evaluation. This document is intended to support consistent data acquisition, mission planning, and processing workflows, while providing guidance on factors that influence the quality and usability of LiDAR and imagery products. It also serves as a living document that will be updated as additional experience is gained with the platform and its associated software ecosystem.
+
+The M400 and Zenmuse L3 represent the latest generation of DJI enterprise mapping technology. As relatively new systems, both the aircraft and sensor continue to receive frequent firmware and software updates that may introduce new capabilities, modify existing workflows, or alter operational limitations. Users should remain aware that procedures and recommendations described herein may evolve as updates are released. Where possible, this document will identify known issues, firmware considerations, and changes in functionality to help users maintain awareness of current system capabilities and limitations.
+
+**This document is not intended to replace the [M400](https://dl.djicdn.com/downloads/Matrice_400/Matrice_400_User_Manual_v1.0_en.pdf) or [L3](https://dl.djicdn.com/downloads/Zenmuse_L3/20251104/Zenmuse_L3_User_Manual_v1.0_en.pdf) user manuals.**
+:::
+
+## IRSS ULS kit
+
+```{r irss-kit, echo=FALSE}
+kit <- data.frame(
+  Item = c("DJI Matrice 400 (in case, with legs and arm braces)", "DJI RC Plus 2 Enterprise Enhanced controller",
+           "TB100 flight batteries", "Zenmuse L3 and L3 single gimbal connector",
+           "CFexpress Type B card(s) and USB adapter", "D-RTK 3 Multifunctional Stations",
+           "Spare propellers", "Field laptop and external backup drive"),
+  `Qty` = c("1", "1", "3", "1", "", "2", "", ""),
+  `Status / notes` = c("",
+                       "Charges by USB-C. External WB37 backup battery in the back of the controller",
+                       "All 3 activated as of 06-01-2026 (see Section \\@ref(preflight-faq))",
+                       "",
+                       "The L3 requires a CFexpress Type B card",
+                       "Both linked to the M400 controller in DJI Pilot as of 06-01-2026",
+                       "Stored in the lid of the M400 case, in a covered foam slot",
+                       ""),
+  check.names = FALSE)
+knitr::kable(kit, caption = "IRSS M400/L3 kit.")
+```
+
+## DJI Matrice 400 (M400)
+
+DJI released the M400 on 10 June 2025 as its enterprise flagship. The points that matter for LiDAR work:
+
+- **Endurance:** DJI quotes a maximum flight time of 59 min, measured with the lightweight H30T payload, and 53 min of hover. With the L3 at mapping speeds expect noticeably less. **Log our own flight times and update this section.**
+- **Battery:** a single **TB100** (977 Wh, 400 cycles). Unlike the M300, only one battery is used at a time. A built-in capacitor keeps essential systems powered for up to 45 s during a battery swap.
+- **Weather:** IP55, operating range −20 to 50 °C. DJI's wind rating of 12 m/s applies to takeoff and landing.
+- **Obstacle sensing:** rotating LiDAR, mmWave radar and vision sensors.
+- **Payload:** the **Zenmuse L3 mounts on its own dedicated connector** (up to 2,100 g).
+- **Positioning:** built-in RTK (1 cm + 1 ppm horizontal and 1.5 cm + 1 ppm vertical in FIX). The lab uses D-RTK 3 base stations (Chapter \@ref(positioning)).
+- **Transmission:** O4 Enterprise Enhanced, with a relay mode through the D-RTK 3.
+
+## Zenmuse L3
+
+```{r l3-table, echo=FALSE}
+l3 <- data.frame(
+  Spec = c("Laser wavelength", "Pulse rate", "Max returns", "Scan modes and FOV", "Detection range",
+           "Recommended altitude by pulse rate", "Quoted system accuracy", "Point cloud thickness",
+           "RGB cameras", "Weight", "Storage", "Terra processing"),
+  Value = c("1535 nm", "100, 350, 1000 or 2000 kHz",
+            "16 (100 and 350 kHz); 8 (1000 kHz); 4 (2000 kHz)",
+            "Linear 80° × 3°; star-shaped 80° × 80°; non-repetitive",
+            "950 m at 10% (100 kHz); 700 m at 10% (350 kHz)",
+            "< 300 m at 350 kHz; < 100 m at 1000 kHz; < 50 m at 2000 kHz",
+            "4 cm H / 3 cm V (RMSE) at 120 m", "1.2 cm (1σ) at 120 m",
+            "Dual 100 MP mapping cameras (107° horizontal FOV)", "1.60 kg, plus the 145 g gimbal connector",
+            "CFexpress Type B card", "Free (Terra 5.1 and later)"),
+  check.names = FALSE)
+knitr::kable(l3, caption = "Zenmuse L3 key specifications (DJI, December 2026).")
+```
+
+::: {.rmdnote}
+**Moving from the L1 or L2 (M300) to the L3.** The L3 (1535 nm) and the L1/L2 (905 nm) record different intensities, and foliage reflects differently at each wavelength. For long-term sites first flown with the M300 and L1 or L2, fly the L3 and the old sensor over the same plots on the same day at least once, to measure the offset in structural metrics.
+:::
+
+## D-RTK 3 Multifunctional Station
+
+- Modes: **Base Station** (broadcast), **Rover Station** and Relay Station.
+- Range to the M400: up to 40 km (FCC) in base mode.
+- Records raw observations as RTCM 3.2 **DAT** files in base and relay modes; DJI Terra 4.4 and later imports them for PPK.
+- Internal battery: about 7 h in base mode and 10 h in rover mode. Charges by USB-C (Section \@ref(day-before-faq)).
+
+## Processing workstation
+
+DJI Terra runs on Windows only and needs an NVIDIA GPU. L3 dataset optimization (Terra 5.3.5) needs 8 GB or more of free GPU memory and compute capability 8.0 or higher. Plan for 64 GB or more of RAM and fast NVMe storage (Chapter \@ref(terra)).
+
+## Firmware management
+
+See Section \@ref(day-before-faq): turn the drone on with the L3 mounted the night before the first flight of a trip, and **update all firmware** on wifi. Record versions in Table \@ref(tab:versions).

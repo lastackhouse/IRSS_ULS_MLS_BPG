@@ -1,0 +1,1 @@
+plot_id,date,scan_name,software,version,workflow_A_or_B,environment_preset,advanced_params,filters,flash_yn,registration_method,registration_mean_error_mm,georef_method_rigid_nonrigid,georef_residual_rms_m,checkpoint_rmse_h_m,checkpoint_rmse_v_m,export_files,operator,notes

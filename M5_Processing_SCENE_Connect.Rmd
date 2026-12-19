@@ -1,0 +1,166 @@
+# Processing in FARO SCENE (and FARO Connect) {#processing}
+
+## Which software does what?
+
+```{r sw-table, echo=FALSE}
+sw <- data.frame(
+  Software = c("FARO Stream", "FARO Connect", "FARO SCENE", "FARO Sphere XG"),
+  Role = c("Capture control and live preview (phone)",
+           "Desktop SLAM processing of .geoslam data: SLAM, filters, colourization, Flash extraction, georeferencing with reference points or targets, export",
+           "Desktop processing and registration. Since SCENE 2025 it imports and processes Orbis data, registers mobile and Flash scans, georeferences them with surveyed points and exports",
+           "Optional cloud upload, processing, viewing and sharing; Flash scans included automatically"),
+  `Use in this guide` = c("Field", "Alternative or first step (Workflow B)", "Main workflow (Workflow A)", "Optional quick review and sharing"),
+  check.names = FALSE)
+knitr::kable(sw, caption = "FARO software ecosystem for the Orbis.")
+```
+
+Two workflows give equivalent results. Choose one per project and keep to it:
+
+- **Workflow A (SCENE end to end):** import the `.geoslam` data into SCENE, process, register and georeference there, then export. One piece of software, and SCENE's registration tools (cloud-to-cloud, interactive, survey control, registration reports) are well suited to combining several scans and Flash scans of a plot.
+- **Workflow B (Connect → SCENE):** run SLAM processing, filtering, colourization and Flash extraction in Connect, which has automated workflows for Orbis data. Then bring the static Flash scans (structured E57) and mobile clouds into SCENE for registration and georeferencing.
+
+::: {.rmdwarning}
+FARO adds Orbis features to SCENE in almost every release. Recent examples: viewing and removing time sections of mobile scans (2025.1.1); registration areas in mobile scans and better Flash scan quality (2025.2); E57 export with normals and capture time for SLAM points, a new time filter, and **post-processing non-rigid SLAM georeferencing** (2026.0.1). Menu names in this chapter follow SCENE 2025 and 2026 and may differ in your version. **Process a whole campaign in one version** and record it.
+:::
+
+## Workflow A: SCENE end to end
+
+### A1. Create the project
+
+1. Open SCENE → **New Project**. Name it after the plot or site and date, for example `PLOT017_20260714_MLS`. Save it in `02_processed/MLS/scene/`.
+2. Set the project **coordinate system** (if your version sets it per project), or plan to apply it when importing surveyed points.
+
+::: {.rmdnote}
+In SCENE 2025.0 the **Project Transfer** function does **not** work with Orbis or GeoSLAM data. Create the project manually, then **drag and drop the scan data onto the Import tab**.
+:::
+
+### A2. Import
+
+1. Go to the **Import** tab and drag in the downloaded Orbis data (the ZIP archive or the `.geoslam` file, depending on your version) for each scan of the plot.
+2. Each scan appears in the project structure as a **mobile scan**. Its Flash scans appear with it once processed.
+
+### A3. Processing settings
+
+Open the processing settings for the Orbis scans (the **Process** step, or **Settings → Processing**). Typical options and our choices:
+
+```{r scene-proc, echo=FALSE}
+sp <- data.frame(
+  Option = c("Environment / SLAM preset", "Flash scan processing", "Colourization",
+             "Outlier and noise filters", "Range filter", "Transient (moving object) filter",
+             "Thinning / subsampling", "Intensity", "Time filter / temporal sections"),
+  `Our setting` = c("The **outdoor** preset that best fits a forest (names vary; try the default first, then the alternatives if SLAM fails)",
+                    "On", "On (Premium camera). Optional if only structure is needed",
+                    "On, default strength", "Limit to about 30–40 m from the trajectory",
+                    "On, removes the operator and crew", "None at this stage (keep full density)",
+                    "Keep", "Use after processing to cut the walk to and from the plot if it is not needed"),
+  Why = c("SLAM parameters are tuned per environment. Forests are irregular and lack planes",
+          "Gives the higher-precision static scans at the plot centre and edges",
+          "Helps with reading tags, checking species, and interpretation",
+          "Removes stray points from moisture, edges and mixed pixels",
+          "Far-range points are sparse and less accurate, and add little in a plot",
+          "People moving through the scan leave ghost points",
+          "Thin later for each product: full density for DBH, 1–2 cm for canopy fusion",
+          "Useful for separating stems from leaves",
+          "Smaller files; removes low-value parts of the trajectory"),
+  check.names = FALSE)
+knitr::kable(sp, caption = "SCENE processing options for Orbis scans in forest plots. Option names vary by SCENE version.")
+```
+
+Run processing. Then check each scan:
+
+- **Trajectory:** continuous, with no jumps. The start and end meet.
+- **Point cloud:** stems sharp, **no doubled stems or ground layers** (signs of SLAM drift).
+- **Flash scans:** present at the expected positions.
+
+If SLAM fails or the result looks doubled, **reprocess with another environment preset**. If that does not help, use the advanced SLAM parameters (in Connect, or in SCENE if your version offers them). Change one parameter at a time and record each attempt.
+
+### A4. Register scans within a plot
+
+When a plot was captured in more than one scan, or when Flash scans need refining:
+
+1. Group the scans in a **cluster** (for example `PLOT017`). Optionally keep Flash scans in a separate cluster.
+2. Run **automatic cloud-to-cloud registration** on the cluster. Scans need overlap; FARO recommends at least **30%**.
+3. If automatic registration fails, use **interactive registration**: place scans by picking matching points, such as distinctive stems or stumps, then refine with cloud-to-cloud.
+4. **Registration areas** (SCENE 2025.2 and later) can restrict registration to part of a mobile scan, for example the overlap zone.
+5. Review the **registration report**. Set the report thresholds (green, yellow, red) in SCENE's registration settings to your project standard.
+
+::: {.rmdsetting}
+Our acceptance thresholds between scans of one plot: point-to-point mean error **≤ 1 cm** for Flash-to-Flash connections, and **≤ 2 to 3 cm** for mobile-to-mobile connections. Check visually on cross-sections through stems.
+:::
+
+### A5. Georeference with surveyed reference points
+
+1. Prepare a CSV of surveyed points in the project CRS: `ID, Easting, Northing, Height`.
+2. **Import surveyed points** (SCENE accepts `.cor` and `.csv` control point files).
+3. Match each surveyed point to the reference point recorded in the scan, using the order from the field log.
+4. Georeference:
+    - **Rigid** first (rotation and translation). This keeps the shape of the cloud.
+    - Check residuals at each point and at the **independent checkpoints**.
+    - If checkpoint errors show **drift** (errors growing along the trajectory), and you have enough well-spread points, use **non-rigid** georeferencing. This was added to SCENE's post-processing in 2026.0.1, and Connect also has non-rigid stop-and-go georeferencing. It reprocesses the trajectory to match the control.
+5. Record residual RMS and checkpoint errors in the QA table.
+
+::: {.rmdwarning}
+Non-rigid georeferencing can *hide* problems: with a bad control point or a swapped ID, it bends the cloud to fit the error. Always keep **independent checkpoints**, and look at residuals first with a rigid fit.
+:::
+
+### A6. Clean and create the project point cloud
+
+1. Use the **time filter** or temporal sections to drop the walk to and from the plot if it is outside the area of interest.
+2. Remove remaining artefacts (the crew standing still, equipment) with clipping boxes or selection tools.
+3. Create the **project point cloud**, which merges all registered and georeferenced scans.
+
+### A7. Export
+
+| Product | Format | Settings |
+|---|---|---|
+| Merged plot cloud for analysis | **E57** (or LAS/LAZ if your version offers them) | Project CRS; full density; keep intensity, RGB and capture time (SCENE 2026 E57 exports normals and capture time for SLAM points) |
+| Flash scans | Structured E57 | One file per Flash scan, with images embedded |
+| Trajectory | Text or CSV (SCENE 2025 and 2026 support Orbis trajectory export) | For QA and for repeating the path |
+| Registration and georeferencing report | PDF | Archive with the data |
+
+Convert E57 to LAZ for R if needed, for example with PDAL:
+
+<details>
+<summary>Click to show the code</summary>
+```{bash eval=FALSE}
+# PDAL (conda install -c conda-forge pdal)
+pdal translate PLOT017_20260714_MLS.e57 PLOT017_20260714_MLS.laz \
+  --writers.las.minor_version=4 --writers.las.a_srs="EPSG:3157+6647"
+```
+</details>
+
+## Workflow B: Connect → SCENE
+
+### B1. Process in Connect
+
+1. Open FARO Connect → **Import** the `.geoslam` dataset(s).
+2. **Default processing:** choose the dataset and the **capture environment type**. Optionally turn on **Clean data** and **Colorize mobile data**. Default processing runs SLAM (local SLAM plus global compensation), filters, noise reduction, colourization and **Flash extraction** (Orbis and Orbis Premium).
+3. **Advanced processing** (when defaults are not good enough), with these optional steps:
+    - **SLAM parameters:** reprocessing for difficult environments. Try this only after the default presets.
+    - **Filters:** *noise reduction*; *outlier* (stray points from rain, dust, edges); *range* (sparse far points); *transient* (people, vehicles).
+    - **Thinning:** a grid-based uniform cloud (2D or 3D grid, size chosen by you).
+    - **Colourization** with image filtering.
+    - **Flash:** extracts cleaner, more accurate static scans than the mobile cloud.
+4. **Georeference** in Connect (optional here, or do it in SCENE):
+    - *Reflective Target Georeferencing* (rigid, with imported control)
+    - *Stop and Go Georeferencing* (rigid, or **non-rigid**, which reprocesses SLAM to fit the trajectory to the control points).
+5. **Align** several scans of a plot: manual alignment by picking points, then fine alignment, with at least **30% overlap**.
+
+### B2. Export from Connect
+
+- Mobile point cloud: **.laz → .e57, .las, .laz, .ply or .txt**.
+- Flash or static scans: **structured .e57, for use in SCENE**.
+- **Dataset to E57:** one file holding the Flash scans, high-resolution images and the mobile cloud.
+- Control and reference points: .txt.
+
+::: {.rmdnote}
+Connect names processed files with suffixes such as `Clean_Color` (mobile) and `Clean_SFC` (Flash). Keep these names, so it is always clear which cloud is which.
+:::
+
+### B3. Register and georeference in SCENE
+
+Import the structured E57 Flash scans (and the mobile cloud) into a SCENE project, then follow steps **A4 to A7**.
+
+## Processing log
+
+Record in the processing log for every scan: software and version, workflow (A or B), environment preset, any advanced parameters, filters, Flash on or off, registration method and report values, georeferencing method (rigid or non-rigid), residual RMS and checkpoint errors, export files.

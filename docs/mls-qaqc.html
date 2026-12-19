@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 16 MLS Quality Checks and Stem Products in R | IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium</title>
+  <meta name="description" content="Chapter 16 MLS Quality Checks and Stem Products in R | IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 16 MLS Quality Checks and Stem Products in R | IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 16 MLS Quality Checks and Stem Products in R | IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium" />
+  
+  
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="processing.html"/>
+<link rel="next" href="integration.html"/>
+<script src="libs/jquery-3.6.1/jquery-3.6.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">IRSS ULS &amp; MLS Best Practices</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>IRSS Best Practices for UAV and Mobile Laser Scanning</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#about-this-guide"><i class="fa fa-check"></i>About this guide</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>1</b> Introduction</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="introduction.html"><a href="introduction.html#uls-and-mls-in-forest-plots"><i class="fa fa-check"></i><b>1.1</b> ULS and MLS in forest plots</a></li>
+<li class="chapter" data-level="1.2" data-path="introduction.html"><a href="introduction.html#how-to-use-this-guide"><i class="fa fa-check"></i><b>1.2</b> How to use this guide</a></li>
+<li class="chapter" data-level="1.3" data-path="introduction.html"><a href="introduction.html#key-recommendations-at-a-glance"><i class="fa fa-check"></i><b>1.3</b> Key recommendations at a glance</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="irss-notes.html"><a href="irss-notes.html"><i class="fa fa-check"></i><b>2</b> IRSS Lab Notes</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="irss-notes.html"><a href="irss-notes.html#lab-resources"><i class="fa fa-check"></i><b>2.1</b> Lab resources</a></li>
+<li class="chapter" data-level="2.2" data-path="irss-notes.html"><a href="irss-notes.html#equipment-status-log"><i class="fa fa-check"></i><b>2.2</b> Equipment status log</a></li>
+<li class="chapter" data-level="2.3" data-path="irss-notes.html"><a href="irss-notes.html#open-questions-to-test"><i class="fa fa-check"></i><b>2.3</b> Open questions to test</a></li>
+<li class="chapter" data-level="2.4" data-path="irss-notes.html"><a href="irss-notes.html#updating-this-guide"><i class="fa fa-check"></i><b>2.4</b> Updating this guide</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="glossary.html"><a href="glossary.html"><i class="fa fa-check"></i><b>3</b> Glossary</a></li>
+<li class="part"><span><b>Part I: UAV laser scanning with the M400 and Zenmuse L3</b></span></li>
+<li class="chapter" data-level="4" data-path="uls-equipment.html"><a href="uls-equipment.html"><i class="fa fa-check"></i><b>4</b> The M400 and Zenmuse L3</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="uls-equipment.html"><a href="uls-equipment.html#irss-uls-kit"><i class="fa fa-check"></i><b>4.1</b> IRSS ULS kit</a></li>
+<li class="chapter" data-level="4.2" data-path="uls-equipment.html"><a href="uls-equipment.html#dji-matrice-400-m400"><i class="fa fa-check"></i><b>4.2</b> DJI Matrice 400 (M400)</a></li>
+<li class="chapter" data-level="4.3" data-path="uls-equipment.html"><a href="uls-equipment.html#zenmuse-l3"><i class="fa fa-check"></i><b>4.3</b> Zenmuse L3</a></li>
+<li class="chapter" data-level="4.4" data-path="uls-equipment.html"><a href="uls-equipment.html#d-rtk-3-multifunctional-station"><i class="fa fa-check"></i><b>4.4</b> D-RTK 3 Multifunctional Station</a></li>
+<li class="chapter" data-level="4.5" data-path="uls-equipment.html"><a href="uls-equipment.html#processing-workstation"><i class="fa fa-check"></i><b>4.5</b> Processing workstation</a></li>
+<li class="chapter" data-level="4.6" data-path="uls-equipment.html"><a href="uls-equipment.html#firmware-management"><i class="fa fa-check"></i><b>4.6</b> Firmware management</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="uls-preflight.html"><a href="uls-preflight.html"><i class="fa fa-check"></i><b>5</b> ULS Preflight Planning</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="uls-preflight.html"><a href="uls-preflight.html#regulations-canada"><i class="fa fa-check"></i><b>5.1</b> Regulations (Canada)</a></li>
+<li class="chapter" data-level="5.2" data-path="uls-preflight.html"><a href="uls-preflight.html#define-what-each-plot-needs"><i class="fa fa-check"></i><b>5.2</b> Define what each plot needs</a></li>
+<li class="chapter" data-level="5.3" data-path="uls-preflight.html"><a href="uls-preflight.html#plot-geometry-and-buffers"><i class="fa fa-check"></i><b>5.3</b> Plot geometry and buffers</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="uls-preflight.html"><a href="uls-preflight.html#getting-accurate-plot-coordinates"><i class="fa fa-check"></i><b>5.3.1</b> Getting accurate plot coordinates</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="uls-preflight.html"><a href="uls-preflight.html#season-phenology-and-timing"><i class="fa fa-check"></i><b>5.4</b> Season, phenology and timing</a></li>
+<li class="chapter" data-level="5.5" data-path="uls-preflight.html"><a href="uls-preflight.html#weather"><i class="fa fa-check"></i><b>5.5</b> Weather</a></li>
+<li class="chapter" data-level="5.6" data-path="uls-preflight.html"><a href="uls-preflight.html#site-reconnaissance"><i class="fa fa-check"></i><b>5.6</b> Site reconnaissance</a></li>
+<li class="chapter" data-level="5.7" data-path="uls-preflight.html"><a href="uls-preflight.html#day-before-faq"><i class="fa fa-check"></i><b>5.7</b> Recommendations for the day before a flight (IRSS FAQ)</a></li>
+<li class="chapter" data-level="5.8" data-path="uls-preflight.html"><a href="uls-preflight.html#campaign-plan-template"><i class="fa fa-check"></i><b>5.8</b> Campaign plan template</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="positioning.html"><a href="positioning.html"><i class="fa fa-check"></i><b>6</b> Positioning: RTK, PPK and Base Station Setup</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="positioning.html"><a href="positioning.html#concepts"><i class="fa fa-check"></i><b>6.1</b> Concepts</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="positioning.html"><a href="positioning.html#absolute-versus-relative-accuracy"><i class="fa fa-check"></i><b>6.1.1</b> Absolute versus relative accuracy</a></li>
+<li class="chapter" data-level="6.1.2" data-path="positioning.html"><a href="positioning.html#rtk-network-rtk-and-ppk"><i class="fa fa-check"></i><b>6.1.2</b> RTK, network RTK and PPK</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="positioning.html"><a href="positioning.html#coordinate-reference-system-crs"><i class="fa fa-check"></i><b>6.2</b> Coordinate reference system (CRS)</a></li>
+<li class="chapter" data-level="6.3" data-path="positioning.html"><a href="positioning.html#establishing-base-station-coordinates"><i class="fa fa-check"></i><b>6.3</b> Establishing base station coordinates</a></li>
+<li class="chapter" data-level="6.4" data-path="positioning.html"><a href="positioning.html#d-rtk-3-setup"><i class="fa fa-check"></i><b>6.4</b> D-RTK 3 setup</a></li>
+<li class="chapter" data-level="6.5" data-path="positioning.html"><a href="positioning.html#drtk3-faq"><i class="fa fa-check"></i><b>6.5</b> D-RTK 3 units (IRSS FAQ)</a></li>
+<li class="chapter" data-level="6.6" data-path="positioning.html"><a href="positioning.html#network-rtk-ntrip"><i class="fa fa-check"></i><b>6.6</b> Network RTK (NTRIP)</a></li>
+<li class="chapter" data-level="6.7" data-path="positioning.html"><a href="positioning.html#checkpoints-and-gcps"><i class="fa fa-check"></i><b>6.7</b> Checkpoints and GCPs</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="flight-planning.html"><a href="flight-planning.html"><i class="fa fa-check"></i><b>7</b> Flight Planning in DJI Pilot 2</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="flight-planning.html"><a href="flight-planning.html#flight-plan-faq"><i class="fa fa-check"></i><b>7.1</b> Setting up a flight plan (IRSS FAQ)</a></li>
+<li class="chapter" data-level="7.2" data-path="flight-planning.html"><a href="flight-planning.html#how-the-parameters-drive-point-density"><i class="fa fa-check"></i><b>7.2</b> How the parameters drive point density</a></li>
+<li class="chapter" data-level="7.3" data-path="flight-planning.html"><a href="flight-planning.html#l3-estimate"><i class="fa fa-check"></i><b>7.3</b> Point Cloud Task Output Estimate</a></li>
+<li class="chapter" data-level="7.4" data-path="flight-planning.html"><a href="flight-planning.html#irss-settings-summary"><i class="fa fa-check"></i><b>7.4</b> IRSS settings summary</a></li>
+<li class="chapter" data-level="7.5" data-path="flight-planning.html"><a href="flight-planning.html#notes-on-specific-settings"><i class="fa fa-check"></i><b>7.5</b> Notes on specific settings</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="uls-field-ops.html"><a href="uls-field-ops.html"><i class="fa fa-check"></i><b>8</b> ULS Field Operations</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="uls-field-ops.html"><a href="uls-field-ops.html#setup-faq"><i class="fa fa-check"></i><b>8.1</b> Setting up the M400 for a flight (IRSS FAQ)</a>
+<ul>
+<li class="chapter" data-level="8.1.1" data-path="uls-field-ops.html"><a href="uls-field-ops.html#removing-from-the-case-and-attaching-legs"><i class="fa fa-check"></i><b>8.1.1</b> Removing from the case and attaching legs</a></li>
+<li class="chapter" data-level="8.1.2" data-path="uls-field-ops.html"><a href="uls-field-ops.html#inserting-the-battery-tb100"><i class="fa fa-check"></i><b>8.1.2</b> Inserting the battery (TB100)</a></li>
+<li class="chapter" data-level="8.1.3" data-path="uls-field-ops.html"><a href="uls-field-ops.html#mounting-the-l3"><i class="fa fa-check"></i><b>8.1.3</b> Mounting the L3</a></li>
+</ul></li>
+<li class="chapter" data-level="8.2" data-path="uls-field-ops.html"><a href="uls-field-ops.html#status-faq"><i class="fa fa-check"></i><b>8.2</b> Aircraft status indicators (IRSS FAQ)</a></li>
+<li class="chapter" data-level="8.3" data-path="uls-field-ops.html"><a href="uls-field-ops.html#preflight-faq"><i class="fa fa-check"></i><b>8.3</b> Pre-flight procedures (IRSS FAQ)</a></li>
+<li class="chapter" data-level="8.4" data-path="uls-field-ops.html"><a href="uls-field-ops.html#crew-roles"><i class="fa fa-check"></i><b>8.4</b> Crew roles</a></li>
+<li class="chapter" data-level="8.5" data-path="uls-field-ops.html"><a href="uls-field-ops.html#day-of-sequence"><i class="fa fa-check"></i><b>8.5</b> Day-of sequence</a></li>
+<li class="chapter" data-level="8.6" data-path="uls-field-ops.html"><a href="uls-field-ops.html#battery-management"><i class="fa fa-check"></i><b>8.6</b> Battery management</a>
+<ul>
+<li class="chapter" data-level="8.6.1" data-path="uls-field-ops.html"><a href="uls-field-ops.html#tb100-batteries"><i class="fa fa-check"></i><b>8.6.1</b> TB100 batteries</a></li>
+<li class="chapter" data-level="8.6.2" data-path="uls-field-ops.html"><a href="uls-field-ops.html#all-batteries"><i class="fa fa-check"></i><b>8.6.2</b> All batteries</a></li>
+</ul></li>
+<li class="chapter" data-level="8.7" data-path="uls-field-ops.html"><a href="uls-field-ops.html#monitoring-data-quality-in-flight"><i class="fa fa-check"></i><b>8.7</b> Monitoring data quality in flight</a></li>
+<li class="chapter" data-level="8.8" data-path="uls-field-ops.html"><a href="uls-field-ops.html#raw-files"><i class="fa fa-check"></i><b>8.8</b> Raw data files</a></li>
+<li class="chapter" data-level="8.9" data-path="uls-field-ops.html"><a href="uls-field-ops.html#data-offload-and-backup"><i class="fa fa-check"></i><b>8.9</b> Data offload and backup</a></li>
+<li class="chapter" data-level="8.10" data-path="uls-field-ops.html"><a href="uls-field-ops.html#troubleshooting"><i class="fa fa-check"></i><b>8.10</b> Troubleshooting</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="terra.html"><a href="terra.html"><i class="fa fa-check"></i><b>9</b> Processing in DJI Terra</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="terra.html"><a href="terra.html#licences-and-hardware"><i class="fa fa-check"></i><b>9.1</b> Licences and hardware</a></li>
+<li class="chapter" data-level="9.2" data-path="terra.html"><a href="terra.html#folder-preparation"><i class="fa fa-check"></i><b>9.2</b> Folder preparation</a></li>
+<li class="chapter" data-level="9.3" data-path="terra.html"><a href="terra.html#creating-the-lidar-mission"><i class="fa fa-check"></i><b>9.3</b> Creating the LiDAR mission</a></li>
+<li class="chapter" data-level="9.4" data-path="terra.html"><a href="terra.html#pos-processing-and-ppk"><i class="fa fa-check"></i><b>9.4</b> POS processing and PPK</a></li>
+<li class="chapter" data-level="9.5" data-path="terra.html"><a href="terra.html#point-cloud-settings"><i class="fa fa-check"></i><b>9.5</b> Point cloud settings</a>
+<ul>
+<li class="chapter" data-level="9.5.1" data-path="terra.html"><a href="terra.html#notes-on-specific-settings-1"><i class="fa fa-check"></i><b>9.5.1</b> Notes on specific settings</a></li>
+</ul></li>
+<li class="chapter" data-level="9.6" data-path="terra.html"><a href="terra.html#outputs"><i class="fa fa-check"></i><b>9.6</b> Outputs</a></li>
+<li class="chapter" data-level="9.7" data-path="terra.html"><a href="terra.html#reading-the-quality-report"><i class="fa fa-check"></i><b>9.7</b> Reading the quality report</a></li>
+<li class="chapter" data-level="9.8" data-path="terra.html"><a href="terra.html#batch-processing-many-plots"><i class="fa fa-check"></i><b>9.8</b> Batch processing many plots</a></li>
+<li class="chapter" data-level="9.9" data-path="terra.html"><a href="terra.html#alternative-and-complementary-software"><i class="fa fa-check"></i><b>9.9</b> Alternative and complementary software</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="uls-qaqc.html"><a href="uls-qaqc.html"><i class="fa fa-check"></i><b>10</b> ULS Quality Checks and Plot Products in R</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="uls-qaqc.html"><a href="uls-qaqc.html#setup"><i class="fa fa-check"></i><b>10.1</b> Setup</a></li>
+<li class="chapter" data-level="10.2" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-1-read-check-the-crs-and-clip"><i class="fa fa-check"></i><b>10.2</b> Step 1: Read, check the CRS and clip</a></li>
+<li class="chapter" data-level="10.3" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-2-remove-noise"><i class="fa fa-check"></i><b>10.3</b> Step 2: Remove noise</a></li>
+<li class="chapter" data-level="10.4" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-3-check-absolute-accuracy-against-checkpoints"><i class="fa fa-check"></i><b>10.4</b> Step 3: Check absolute accuracy against checkpoints</a></li>
+<li class="chapter" data-level="10.5" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-4-ground-classification"><i class="fa fa-check"></i><b>10.5</b> Step 4: Ground classification</a></li>
+<li class="chapter" data-level="10.6" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-5-normalize-and-make-the-canopy-height-model"><i class="fa fa-check"></i><b>10.6</b> Step 5: Normalize and make the canopy height model</a></li>
+<li class="chapter" data-level="10.7" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-6-density-and-coverage-check"><i class="fa fa-check"></i><b>10.7</b> Step 6: Density and coverage check</a></li>
+<li class="chapter" data-level="10.8" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-7-area-based-plot-metrics"><i class="fa fa-check"></i><b>10.8</b> Step 7: Area-based plot metrics</a></li>
+<li class="chapter" data-level="10.9" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-8-individual-tree-detection-and-crowns"><i class="fa fa-check"></i><b>10.9</b> Step 8: Individual tree detection and crowns</a></li>
+<li class="chapter" data-level="10.10" data-path="uls-qaqc.html"><a href="uls-qaqc.html#step-9-products-checklist"><i class="fa fa-check"></i><b>10.10</b> Step 9: Products checklist</a></li>
+</ul></li>
+<li class="part"><span><b>Part II: Mobile laser scanning with the FARO Orbis Premium</b></span></li>
+<li class="chapter" data-level="11" data-path="mls-equipment.html"><a href="mls-equipment.html"><i class="fa fa-check"></i><b>11</b> MLS Equipment: FARO Orbis Premium</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="mls-equipment.html"><a href="mls-equipment.html#faro-orbis-premium"><i class="fa fa-check"></i><b>11.1</b> FARO Orbis Premium</a></li>
+<li class="chapter" data-level="11.2" data-path="mls-equipment.html"><a href="mls-equipment.html#components-and-accessories"><i class="fa fa-check"></i><b>11.2</b> Components and accessories</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="mls-equipment.html"><a href="mls-equipment.html#georeferencing-and-plot-accessories"><i class="fa fa-check"></i><b>11.2.1</b> Georeferencing and plot accessories</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="mls-equipment.html"><a href="mls-equipment.html#orbis-versus-orbis-premium"><i class="fa fa-check"></i><b>11.3</b> Orbis versus Orbis Premium</a></li>
+<li class="chapter" data-level="11.4" data-path="mls-equipment.html"><a href="mls-equipment.html#firmware-and-app-updates"><i class="fa fa-check"></i><b>11.4</b> Firmware and app updates</a></li>
+<li class="chapter" data-level="11.5" data-path="mls-equipment.html"><a href="mls-equipment.html#processing-workstation-1"><i class="fa fa-check"></i><b>11.5</b> Processing workstation</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="mls-preflight.html"><a href="mls-preflight.html"><i class="fa fa-check"></i><b>12</b> MLS Preflight Planning</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="mls-preflight.html"><a href="mls-preflight.html#define-what-each-plot-needs-1"><i class="fa fa-check"></i><b>12.1</b> Define what each plot needs</a></li>
+<li class="chapter" data-level="12.2" data-path="mls-preflight.html"><a href="mls-preflight.html#plot-extent-and-buffer"><i class="fa fa-check"></i><b>12.2</b> Plot extent and buffer</a></li>
+<li class="chapter" data-level="12.3" data-path="mls-preflight.html"><a href="mls-preflight.html#walking-path-design"><i class="fa fa-check"></i><b>12.3</b> Walking path design</a>
+<ul>
+<li class="chapter" data-level="12.3.1" data-path="mls-preflight.html"><a href="mls-preflight.html#rules-of-thumb"><i class="fa fa-check"></i><b>12.3.1</b> Rules of thumb</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="mls-preflight.html"><a href="mls-preflight.html#season-phenology-and-site-conditions"><i class="fa fa-check"></i><b>12.4</b> Season, phenology and site conditions</a></li>
+<li class="chapter" data-level="12.5" data-path="mls-preflight.html"><a href="mls-preflight.html#crew"><i class="fa fa-check"></i><b>12.5</b> Crew</a></li>
+<li class="chapter" data-level="12.6" data-path="mls-preflight.html"><a href="mls-preflight.html#campaign-plan-template-1"><i class="fa fa-check"></i><b>12.6</b> Campaign plan template</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="georef.html"><a href="georef.html"><i class="fa fa-check"></i><b>13</b> MLS Georeferencing and Control</a>
+<ul>
+<li class="chapter" data-level="13.1" data-path="georef.html"><a href="georef.html#options"><i class="fa fa-check"></i><b>13.1</b> Options</a></li>
+<li class="chapter" data-level="13.2" data-path="georef.html"><a href="georef.html#coordinate-reference-system"><i class="fa fa-check"></i><b>13.2</b> Coordinate reference system</a></li>
+<li class="chapter" data-level="13.3" data-path="georef.html"><a href="georef.html#surveying-reference-points-under-canopy"><i class="fa fa-check"></i><b>13.3</b> Surveying reference points under canopy</a>
+<ul>
+<li class="chapter" data-level="13.3.1" data-path="georef.html"><a href="georef.html#reference-point-layout"><i class="fa fa-check"></i><b>13.3.1</b> Reference point layout</a></li>
+</ul></li>
+<li class="chapter" data-level="13.4" data-path="georef.html"><a href="georef.html#recording-reference-points-during-capture"><i class="fa fa-check"></i><b>13.4</b> Recording reference points during capture</a></li>
+<li class="chapter" data-level="13.5" data-path="georef.html"><a href="georef.html#co-registration-with-uls-method-c"><i class="fa fa-check"></i><b>13.5</b> Co-registration with ULS (method C)</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="mls-field-ops.html"><a href="mls-field-ops.html"><i class="fa fa-check"></i><b>14</b> MLS Field Operations</a>
+<ul>
+<li class="chapter" data-level="14.1" data-path="mls-field-ops.html"><a href="mls-field-ops.html#before-leaving-for-the-plot"><i class="fa fa-check"></i><b>14.1</b> Before leaving for the plot</a></li>
+<li class="chapter" data-level="14.2" data-path="mls-field-ops.html"><a href="mls-field-ops.html#at-the-plot-setting-up"><i class="fa fa-check"></i><b>14.2</b> At the plot: setting up</a></li>
+<li class="chapter" data-level="14.3" data-path="mls-field-ops.html"><a href="mls-field-ops.html#initialization"><i class="fa fa-check"></i><b>14.3</b> Initialization</a></li>
+<li class="chapter" data-level="14.4" data-path="mls-field-ops.html"><a href="mls-field-ops.html#walking-the-path"><i class="fa fa-check"></i><b>14.4</b> Walking the path</a></li>
+<li class="chapter" data-level="14.5" data-path="mls-field-ops.html"><a href="mls-field-ops.html#flash-scans"><i class="fa fa-check"></i><b>14.5</b> Flash scans</a></li>
+<li class="chapter" data-level="14.6" data-path="mls-field-ops.html"><a href="mls-field-ops.html#reference-points"><i class="fa fa-check"></i><b>14.6</b> Reference points</a></li>
+<li class="chapter" data-level="14.7" data-path="mls-field-ops.html"><a href="mls-field-ops.html#ending-the-scan"><i class="fa fa-check"></i><b>14.7</b> Ending the scan</a></li>
+<li class="chapter" data-level="14.8" data-path="mls-field-ops.html"><a href="mls-field-ops.html#data-download-and-backup"><i class="fa fa-check"></i><b>14.8</b> Data download and backup</a></li>
+<li class="chapter" data-level="14.9" data-path="mls-field-ops.html"><a href="mls-field-ops.html#field-log"><i class="fa fa-check"></i><b>14.9</b> Field log</a></li>
+<li class="chapter" data-level="14.10" data-path="mls-field-ops.html"><a href="mls-field-ops.html#troubleshooting-1"><i class="fa fa-check"></i><b>14.10</b> Troubleshooting</a></li>
+</ul></li>
+<li class="chapter" data-level="15" data-path="processing.html"><a href="processing.html"><i class="fa fa-check"></i><b>15</b> Processing in FARO SCENE (and FARO Connect)</a>
+<ul>
+<li class="chapter" data-level="15.1" data-path="processing.html"><a href="processing.html#which-software-does-what"><i class="fa fa-check"></i><b>15.1</b> Which software does what?</a></li>
+<li class="chapter" data-level="15.2" data-path="processing.html"><a href="processing.html#workflow-a-scene-end-to-end"><i class="fa fa-check"></i><b>15.2</b> Workflow A: SCENE end to end</a>
+<ul>
+<li class="chapter" data-level="15.2.1" data-path="processing.html"><a href="processing.html#a1.-create-the-project"><i class="fa fa-check"></i><b>15.2.1</b> A1. Create the project</a></li>
+<li class="chapter" data-level="15.2.2" data-path="processing.html"><a href="processing.html#a2.-import"><i class="fa fa-check"></i><b>15.2.2</b> A2. Import</a></li>
+<li class="chapter" data-level="15.2.3" data-path="processing.html"><a href="processing.html#a3.-processing-settings"><i class="fa fa-check"></i><b>15.2.3</b> A3. Processing settings</a></li>
+<li class="chapter" data-level="15.2.4" data-path="processing.html"><a href="processing.html#a4.-register-scans-within-a-plot"><i class="fa fa-check"></i><b>15.2.4</b> A4. Register scans within a plot</a></li>
+<li class="chapter" data-level="15.2.5" data-path="processing.html"><a href="processing.html#a5.-georeference-with-surveyed-reference-points"><i class="fa fa-check"></i><b>15.2.5</b> A5. Georeference with surveyed reference points</a></li>
+<li class="chapter" data-level="15.2.6" data-path="processing.html"><a href="processing.html#a6.-clean-and-create-the-project-point-cloud"><i class="fa fa-check"></i><b>15.2.6</b> A6. Clean and create the project point cloud</a></li>
+<li class="chapter" data-level="15.2.7" data-path="processing.html"><a href="processing.html#a7.-export"><i class="fa fa-check"></i><b>15.2.7</b> A7. Export</a></li>
+</ul></li>
+<li class="chapter" data-level="15.3" data-path="processing.html"><a href="processing.html#workflow-b-connect-scene"><i class="fa fa-check"></i><b>15.3</b> Workflow B: Connect → SCENE</a>
+<ul>
+<li class="chapter" data-level="15.3.1" data-path="processing.html"><a href="processing.html#b1.-process-in-connect"><i class="fa fa-check"></i><b>15.3.1</b> B1. Process in Connect</a></li>
+<li class="chapter" data-level="15.3.2" data-path="processing.html"><a href="processing.html#b2.-export-from-connect"><i class="fa fa-check"></i><b>15.3.2</b> B2. Export from Connect</a></li>
+<li class="chapter" data-level="15.3.3" data-path="processing.html"><a href="processing.html#b3.-register-and-georeference-in-scene"><i class="fa fa-check"></i><b>15.3.3</b> B3. Register and georeference in SCENE</a></li>
+</ul></li>
+<li class="chapter" data-level="15.4" data-path="processing.html"><a href="processing.html#processing-log"><i class="fa fa-check"></i><b>15.4</b> Processing log</a></li>
+</ul></li>
+<li class="chapter" data-level="16" data-path="mls-qaqc.html"><a href="mls-qaqc.html"><i class="fa fa-check"></i><b>16</b> MLS Quality Checks and Stem Products in R</a>
+<ul>
+<li class="chapter" data-level="16.1" data-path="mls-qaqc.html"><a href="mls-qaqc.html#setup-1"><i class="fa fa-check"></i><b>16.1</b> Setup</a></li>
+<li class="chapter" data-level="16.2" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-1-read-check-the-crs-clip-and-thin-for-speed"><i class="fa fa-check"></i><b>16.2</b> Step 1: Read, check the CRS, clip and thin for speed</a></li>
+<li class="chapter" data-level="16.3" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-2-check-georeferencing-against-checkpoints-and-uls"><i class="fa fa-check"></i><b>16.3</b> Step 2: Check georeferencing against checkpoints and ULS</a></li>
+<li class="chapter" data-level="16.4" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-3-ground-classification-and-normalization"><i class="fa fa-check"></i><b>16.4</b> Step 3: Ground classification and normalization</a></li>
+<li class="chapter" data-level="16.5" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-4-detect-stems-at-breast-height"><i class="fa fa-check"></i><b>16.5</b> Step 4: Detect stems at breast height</a></li>
+<li class="chapter" data-level="16.6" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-5-match-to-field-trees-and-assess"><i class="fa fa-check"></i><b>16.6</b> Step 5: Match to field trees and assess</a></li>
+<li class="chapter" data-level="16.7" data-path="mls-qaqc.html"><a href="mls-qaqc.html#step-6-products"><i class="fa fa-check"></i><b>16.7</b> Step 6: Products</a></li>
+<li class="chapter" data-level="16.8" data-path="mls-qaqc.html"><a href="mls-qaqc.html#fusion-with-uls"><i class="fa fa-check"></i><b>16.8</b> Fusion with ULS</a></li>
+</ul></li>
+<li class="part"><span><b>Part III: Integration, data and checklists</b></span></li>
+<li class="chapter" data-level="17" data-path="integration.html"><a href="integration.html"><i class="fa fa-check"></i><b>17</b> Bringing ULS and MLS Together</a>
+<ul>
+<li class="chapter" data-level="17.1" data-path="integration.html"><a href="integration.html#shared-conventions"><i class="fa fa-check"></i><b>17.1</b> Shared conventions</a></li>
+<li class="chapter" data-level="17.2" data-path="integration.html"><a href="integration.html#recommended-order-of-work"><i class="fa fa-check"></i><b>17.2</b> Recommended order of work</a></li>
+<li class="chapter" data-level="17.3" data-path="integration.html"><a href="integration.html#checks-between-datasets"><i class="fa fa-check"></i><b>17.3</b> Checks between datasets</a></li>
+<li class="chapter" data-level="17.4" data-path="integration.html"><a href="integration.html#fusing-the-point-clouds"><i class="fa fa-check"></i><b>17.4</b> Fusing the point clouds</a></li>
+</ul></li>
+<li class="chapter" data-level="18" data-path="data-management.html"><a href="data-management.html"><i class="fa fa-check"></i><b>18</b> Data Management</a>
+<ul>
+<li class="chapter" data-level="18.1" data-path="data-management.html"><a href="data-management.html#folder-structure"><i class="fa fa-check"></i><b>18.1</b> Folder structure</a></li>
+<li class="chapter" data-level="18.2" data-path="data-management.html"><a href="data-management.html#naming"><i class="fa fa-check"></i><b>18.2</b> Naming</a></li>
+<li class="chapter" data-level="18.3" data-path="data-management.html"><a href="data-management.html#metadata"><i class="fa fa-check"></i><b>18.3</b> Metadata</a></li>
+<li class="chapter" data-level="18.4" data-path="data-management.html"><a href="data-management.html#storage-and-archiving"><i class="fa fa-check"></i><b>18.4</b> Storage and archiving</a></li>
+</ul></li>
+<li class="chapter" data-level="19" data-path="checklists.html"><a href="checklists.html"><i class="fa fa-check"></i><b>19</b> Checklists</a>
+<ul>
+<li class="chapter" data-level="19.1" data-path="checklists.html"><a href="checklists.html#uls-drone-checklists"><i class="fa fa-check"></i><b>19.1</b> ULS (drone) checklists</a>
+<ul>
+<li class="chapter" data-level="19.1.1" data-path="checklists.html"><a href="checklists.html#before-the-trip-office"><i class="fa fa-check"></i><b>19.1.1</b> Before the trip (office)</a></li>
+<li class="chapter" data-level="19.1.2" data-path="checklists.html"><a href="checklists.html#on-site-before-the-first-flight"><i class="fa fa-check"></i><b>19.1.2</b> On site, before the first flight</a></li>
+<li class="chapter" data-level="19.1.3" data-path="checklists.html"><a href="checklists.html#after-each-flight"><i class="fa fa-check"></i><b>19.1.3</b> After each flight</a></li>
+<li class="chapter" data-level="19.1.4" data-path="checklists.html"><a href="checklists.html#end-of-day"><i class="fa fa-check"></i><b>19.1.4</b> End of day</a></li>
+<li class="chapter" data-level="19.1.5" data-path="checklists.html"><a href="checklists.html#processing-office"><i class="fa fa-check"></i><b>19.1.5</b> Processing (office)</a></li>
+</ul></li>
+<li class="chapter" data-level="19.2" data-path="checklists.html"><a href="checklists.html#mls-faro-orbis-checklists"><i class="fa fa-check"></i><b>19.2</b> MLS (FARO Orbis) checklists</a>
+<ul>
+<li class="chapter" data-level="19.2.1" data-path="checklists.html"><a href="checklists.html#before-the-trip"><i class="fa fa-check"></i><b>19.2.1</b> Before the trip</a></li>
+<li class="chapter" data-level="19.2.2" data-path="checklists.html"><a href="checklists.html#at-each-plot"><i class="fa fa-check"></i><b>19.2.2</b> At each plot</a></li>
+<li class="chapter" data-level="19.2.3" data-path="checklists.html"><a href="checklists.html#end-of-day-1"><i class="fa fa-check"></i><b>19.2.3</b> End of day</a></li>
+<li class="chapter" data-level="19.2.4" data-path="checklists.html"><a href="checklists.html#processing-1"><i class="fa fa-check"></i><b>19.2.4</b> Processing</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="20" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>20</b> References and Resources</a>
+<ul>
+<li class="chapter" data-level="20.1" data-path="references.html"><a href="references.html#uls-drone-resources"><i class="fa fa-check"></i><b>20.1</b> ULS (drone) resources</a>
+<ul>
+<li class="chapter" data-level="20.1.1" data-path="references.html"><a href="references.html#manufacturer-documentation"><i class="fa fa-check"></i><b>20.1.1</b> Manufacturer documentation</a></li>
+<li class="chapter" data-level="20.1.2" data-path="references.html"><a href="references.html#regulations-and-geodesy-canada"><i class="fa fa-check"></i><b>20.1.2</b> Regulations and geodesy (Canada)</a></li>
+<li class="chapter" data-level="20.1.3" data-path="references.html"><a href="references.html#software"><i class="fa fa-check"></i><b>20.1.3</b> Software</a></li>
+<li class="chapter" data-level="20.1.4" data-path="references.html"><a href="references.html#selected-literature"><i class="fa fa-check"></i><b>20.1.4</b> Selected literature</a></li>
+</ul></li>
+<li class="chapter" data-level="20.2" data-path="references.html"><a href="references.html#mls-faro-orbis-resources"><i class="fa fa-check"></i><b>20.2</b> MLS (FARO Orbis) resources</a>
+<ul>
+<li class="chapter" data-level="20.2.1" data-path="references.html"><a href="references.html#manufacturer-documentation-1"><i class="fa fa-check"></i><b>20.2.1</b> Manufacturer documentation</a></li>
+<li class="chapter" data-level="20.2.2" data-path="references.html"><a href="references.html#geodesy-canada"><i class="fa fa-check"></i><b>20.2.2</b> Geodesy (Canada)</a></li>
+<li class="chapter" data-level="20.2.3" data-path="references.html"><a href="references.html#software-1"><i class="fa fa-check"></i><b>20.2.3</b> Software</a></li>
+<li class="chapter" data-level="20.2.4" data-path="references.html"><a href="references.html#selected-literature-1"><i class="fa fa-check"></i><b>20.2.4</b> Selected literature</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">IRSS Best Practices for UAV and Mobile Laser Scanning: DJI M400 + Zenmuse L3 and FARO Orbis Premium</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="mls-qaqc" class="section level1 hasAnchor" number="16">
+<h1><span class="header-section-number">Chapter 16</span> MLS Quality Checks and Stem Products in R<a href="mls-qaqc.html#mls-qaqc" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>This chapter takes the exported, georeferenced plot cloud through quality checks, ground classification, normalization, <strong>stem detection and DBH estimation</strong>, and <strong>matching to field trees</strong>. It uses only R packages on CRAN (<code>lidR</code>, <code>sf</code>, <code>terra</code>, <code>dbscan</code>). Dedicated tools such as <strong>3DFin</strong>, <strong>FSCT</strong> or <strong>TreeQSM</strong> (Python and MATLAB) do full segmentation and stem modelling; the R steps below are a transparent baseline and a QA tool.</p>
+<div class="rmdnote">
+<p>Code chunks are shown but not run when the book is built (<code>eval = FALSE</code>). The full script is <code>Scripts/mls_plot_pipeline.R</code> on GitHub.</p>
+</div>
+<div id="setup-1" class="section level2 hasAnchor" number="16.1">
+<h2><span class="header-section-number">16.1</span> Setup<a href="mls-qaqc.html#setup-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="mls-qaqc.html#cb12-1" tabindex="-1"></a><span class="co"># install.packages(c(&quot;lidR&quot;, &quot;sf&quot;, &quot;terra&quot;, &quot;dbscan&quot;, &quot;RCSF&quot;, &quot;dplyr&quot;))</span></span>
+<span id="cb12-2"><a href="mls-qaqc.html#cb12-2" tabindex="-1"></a><span class="fu">library</span>(lidR); <span class="fu">library</span>(sf); <span class="fu">library</span>(terra); <span class="fu">library</span>(dbscan); <span class="fu">library</span>(dplyr)</span>
+<span id="cb12-3"><a href="mls-qaqc.html#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="mls-qaqc.html#cb12-4" tabindex="-1"></a>proj_crs <span class="ot">&lt;-</span> <span class="st">&quot;EPSG:3157&quot;</span></span>
+<span id="cb12-5"><a href="mls-qaqc.html#cb12-5" tabindex="-1"></a>las_file <span class="ot">&lt;-</span> <span class="st">&quot;02_processed/MLS/export/PLOT017_20260714_MLS.laz&quot;</span></span>
+<span id="cb12-6"><a href="mls-qaqc.html#cb12-6" tabindex="-1"></a>plots    <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">&quot;00_project/plots/plot_centres.gpkg&quot;</span>)</span>
+<span id="cb12-7"><a href="mls-qaqc.html#cb12-7" tabindex="-1"></a>field    <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;00_project/plots/stem_map_PLOT017.csv&quot;</span>)   <span class="co"># tag, x, y, dbh_cm, species, status</span></span>
+<span id="cb12-8"><a href="mls-qaqc.html#cb12-8" tabindex="-1"></a>plot_r   <span class="ot">&lt;-</span> <span class="fl">11.28</span></span></code></pre></div>
+</details>
+</div>
+<div id="step-1-read-check-the-crs-clip-and-thin-for-speed" class="section level2 hasAnchor" number="16.2">
+<h2><span class="header-section-number">16.2</span> Step 1: Read, check the CRS, clip and thin for speed<a href="mls-qaqc.html#step-1-read-check-the-crs-clip-and-thin-for-speed" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="mls-qaqc.html#cb13-1" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">readLAS</span>(las_file, <span class="at">select =</span> <span class="st">&quot;xyzi&quot;</span>)</span>
+<span id="cb13-2"><a href="mls-qaqc.html#cb13-2" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.na</span>(<span class="fu">st_crs</span>(las))) <span class="fu">st_crs</span>(las) <span class="ot">&lt;-</span> proj_crs</span>
+<span id="cb13-3"><a href="mls-qaqc.html#cb13-3" tabindex="-1"></a>p   <span class="ot">&lt;-</span> plots[plots<span class="sc">$</span>plot_id <span class="sc">==</span> <span class="st">&quot;PLOT017&quot;</span>, ] <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(proj_crs)</span>
+<span id="cb13-4"><a href="mls-qaqc.html#cb13-4" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">clip_roi</span>(las, <span class="fu">st_buffer</span>(p, plot_r <span class="sc">+</span> <span class="dv">5</span>))</span>
+<span id="cb13-5"><a href="mls-qaqc.html#cb13-5" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="mls-qaqc.html#cb13-6" tabindex="-1"></a><span class="co"># MLS clouds are very dense. A 5 mm voxel keeps stem detail and speeds things up.</span></span>
+<span id="cb13-7"><a href="mls-qaqc.html#cb13-7" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">decimate_points</span>(las, <span class="fu">random_per_voxel</span>(<span class="at">res =</span> <span class="fl">0.005</span>, <span class="at">n =</span> <span class="dv">1</span>))</span></code></pre></div>
+</details>
+</div>
+<div id="step-2-check-georeferencing-against-checkpoints-and-uls" class="section level2 hasAnchor" number="16.3">
+<h2><span class="header-section-number">16.3</span> Step 2: Check georeferencing against checkpoints and ULS<a href="mls-qaqc.html#step-2-check-georeferencing-against-checkpoints-and-uls" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="mls-qaqc.html#cb14-1" tabindex="-1"></a><span class="co"># a) Independent checkpoints (surveyed markers scanned but not used in georeferencing).</span></span>
+<span id="cb14-2"><a href="mls-qaqc.html#cb14-2" tabindex="-1"></a><span class="co">#    Pick their XYZ in SCENE or CloudCompare and compare with the survey.</span></span>
+<span id="cb14-3"><a href="mls-qaqc.html#cb14-3" tabindex="-1"></a>cp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;04_logs/mls_checkpoints_PLOT017.csv&quot;</span>)    <span class="co"># id, E_survey, N_survey, H_survey, E_cloud, N_cloud, H_cloud</span></span>
+<span id="cb14-4"><a href="mls-qaqc.html#cb14-4" tabindex="-1"></a>cp <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">dE =</span> E_cloud <span class="sc">-</span> E_survey, <span class="at">dN =</span> N_cloud <span class="sc">-</span> N_survey, <span class="at">dH =</span> H_cloud <span class="sc">-</span> H_survey) <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a href="mls-qaqc.html#cb14-5" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">RMSE_h =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(dE<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> dN<span class="sc">^</span><span class="dv">2</span>)), <span class="at">RMSE_v =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(dH<span class="sc">^</span><span class="dv">2</span>)))</span>
+<span id="cb14-6"><a href="mls-qaqc.html#cb14-6" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="mls-qaqc.html#cb14-7" tabindex="-1"></a><span class="co"># b) Vertical agreement with the ULS DTM over the plot</span></span>
+<span id="cb14-8"><a href="mls-qaqc.html#cb14-8" tabindex="-1"></a>dtm_uls <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&quot;03_products/ULS/PLOT017_20260714_DTM_50cm.tif&quot;</span>)</span>
+<span id="cb14-9"><a href="mls-qaqc.html#cb14-9" tabindex="-1"></a><span class="co"># (after Step 3, build an MLS DTM on the same grid)</span></span>
+<span id="cb14-10"><a href="mls-qaqc.html#cb14-10" tabindex="-1"></a><span class="co"># dz &lt;- dtm_mls - resample(dtm_uls, dtm_mls); global(dz, c(&quot;mean&quot;, &quot;sd&quot;), na.rm = TRUE)</span></span></code></pre></div>
+</details>
+<div class="rmdsetting">
+<p>Acceptance: horizontal RMSE at checkpoints <strong>≤ 5 cm</strong>, vertical <strong>≤ 5 cm</strong>. Mean DTM difference from ULS <strong>≤ 5 cm</strong> with SD <strong>≤ 10 cm</strong> over the plot. Larger values usually mean a swapped reference point ID, a poor control survey or SLAM drift. Go back to Chapter <a href="processing.html#processing">15</a>.</p>
+</div>
+</div>
+<div id="step-3-ground-classification-and-normalization" class="section level2 hasAnchor" number="16.4">
+<h2><span class="header-section-number">16.4</span> Step 3: Ground classification and normalization<a href="mls-qaqc.html#step-3-ground-classification-and-normalization" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="mls-qaqc.html#cb15-1" tabindex="-1"></a>las <span class="ot">&lt;-</span> <span class="fu">classify_ground</span>(las, <span class="fu">csf</span>(<span class="at">sloop_smooth =</span> <span class="cn">TRUE</span>, <span class="at">class_threshold =</span> <span class="fl">0.1</span>,</span>
+<span id="cb15-2"><a href="mls-qaqc.html#cb15-2" tabindex="-1"></a>                                <span class="at">cloth_resolution =</span> <span class="fl">0.25</span>, <span class="at">rigidness =</span> <span class="dv">2</span><span class="dt">L</span>))</span>
+<span id="cb15-3"><a href="mls-qaqc.html#cb15-3" tabindex="-1"></a>dtm  <span class="ot">&lt;-</span> <span class="fu">rasterize_terrain</span>(las, <span class="at">res =</span> <span class="fl">0.25</span>, <span class="at">algorithm =</span> <span class="fu">tin</span>())</span>
+<span id="cb15-4"><a href="mls-qaqc.html#cb15-4" tabindex="-1"></a>nlas <span class="ot">&lt;-</span> <span class="fu">normalize_height</span>(las, dtm)</span>
+<span id="cb15-5"><a href="mls-qaqc.html#cb15-5" tabindex="-1"></a><span class="fu">writeRaster</span>(dtm, <span class="st">&quot;03_products/MLS/PLOT017_20260714_MLS_DTM_25cm.tif&quot;</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</details>
+</div>
+<div id="step-4-detect-stems-at-breast-height" class="section level2 hasAnchor" number="16.5">
+<h2><span class="header-section-number">16.5</span> Step 4: Detect stems at breast height<a href="mls-qaqc.html#step-4-detect-stems-at-breast-height" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Take a thin horizontal slice around 1.3 m, cluster the points into stems, and fit a circle to each cluster.</p>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="mls-qaqc.html#cb16-1" tabindex="-1"></a>slice <span class="ot">&lt;-</span> <span class="fu">filter_poi</span>(nlas, Z <span class="sc">&gt;=</span> <span class="fl">1.2</span> <span class="sc">&amp;</span> Z <span class="sc">&lt;=</span> <span class="fl">1.4</span>)</span>
+<span id="cb16-2"><a href="mls-qaqc.html#cb16-2" tabindex="-1"></a>xy    <span class="ot">&lt;-</span> <span class="fu">cbind</span>(slice<span class="sc">$</span>X, slice<span class="sc">$</span>Y)</span>
+<span id="cb16-3"><a href="mls-qaqc.html#cb16-3" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="mls-qaqc.html#cb16-4" tabindex="-1"></a><span class="co"># Cluster points into stem candidates (eps about 5 cm; tune for stand density and point spacing)</span></span>
+<span id="cb16-5"><a href="mls-qaqc.html#cb16-5" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">dbscan</span>(xy, <span class="at">eps =</span> <span class="fl">0.05</span>, <span class="at">minPts =</span> <span class="dv">20</span>)<span class="sc">$</span>cluster</span>
+<span id="cb16-6"><a href="mls-qaqc.html#cb16-6" tabindex="-1"></a>slice<span class="sc">@</span>data<span class="sc">$</span>cl <span class="ot">&lt;-</span> cl</span>
+<span id="cb16-7"><a href="mls-qaqc.html#cb16-7" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="mls-qaqc.html#cb16-8" tabindex="-1"></a><span class="co"># Algebraic (Kasa) circle fit with a RANSAC wrapper for robustness</span></span>
+<span id="cb16-9"><a href="mls-qaqc.html#cb16-9" tabindex="-1"></a>fit_circle <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span id="cb16-10"><a href="mls-qaqc.html#cb16-10" tabindex="-1"></a>  A <span class="ot">&lt;-</span> <span class="fu">cbind</span>(x, y, <span class="dv">1</span>); b <span class="ot">&lt;-</span> <span class="sc">-</span>(x<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> y<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb16-11"><a href="mls-qaqc.html#cb16-11" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">qr.solve</span>(A, b), <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">return</span>(<span class="cn">NULL</span>))</span>
+<span id="cb16-12"><a href="mls-qaqc.html#cb16-12" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.null</span>(s)) <span class="fu">return</span>(<span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>))</span>
+<span id="cb16-13"><a href="mls-qaqc.html#cb16-13" tabindex="-1"></a>  xc <span class="ot">&lt;-</span> <span class="sc">-</span>s[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>; yc <span class="ot">&lt;-</span> <span class="sc">-</span>s[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb16-14"><a href="mls-qaqc.html#cb16-14" tabindex="-1"></a>  <span class="fu">c</span>(xc, yc, <span class="fu">sqrt</span>(xc<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> yc<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> s[<span class="dv">3</span>]))</span>
+<span id="cb16-15"><a href="mls-qaqc.html#cb16-15" tabindex="-1"></a>}</span>
+<span id="cb16-16"><a href="mls-qaqc.html#cb16-16" tabindex="-1"></a>ransac_circle <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, <span class="at">n_iter =</span> <span class="dv">200</span>, <span class="at">tol =</span> <span class="fl">0.01</span>) {</span>
+<span id="cb16-17"><a href="mls-qaqc.html#cb16-17" tabindex="-1"></a>  best <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>); best_in <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb16-18"><a href="mls-qaqc.html#cb16-18" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n_iter)) {</span>
+<span id="cb16-19"><a href="mls-qaqc.html#cb16-19" tabindex="-1"></a>    idx <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">length</span>(x), <span class="dv">3</span>)</span>
+<span id="cb16-20"><a href="mls-qaqc.html#cb16-20" tabindex="-1"></a>    c3  <span class="ot">&lt;-</span> <span class="fu">fit_circle</span>(x[idx], y[idx])</span>
+<span id="cb16-21"><a href="mls-qaqc.html#cb16-21" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">anyNA</span>(c3) <span class="sc">||</span> c3[<span class="dv">3</span>] <span class="sc">&gt;</span> <span class="fl">1.5</span>) <span class="cf">next</span></span>
+<span id="cb16-22"><a href="mls-qaqc.html#cb16-22" tabindex="-1"></a>    d   <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">sqrt</span>((x <span class="sc">-</span> c3[<span class="dv">1</span>])<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (y <span class="sc">-</span> c3[<span class="dv">2</span>])<span class="sc">^</span><span class="dv">2</span>) <span class="sc">-</span> c3[<span class="dv">3</span>])</span>
+<span id="cb16-23"><a href="mls-qaqc.html#cb16-23" tabindex="-1"></a>    nin <span class="ot">&lt;-</span> <span class="fu">sum</span>(d <span class="sc">&lt;</span> tol)</span>
+<span id="cb16-24"><a href="mls-qaqc.html#cb16-24" tabindex="-1"></a>    <span class="cf">if</span> (nin <span class="sc">&gt;</span> best_in) { best_in <span class="ot">&lt;-</span> nin; best <span class="ot">&lt;-</span> <span class="fu">fit_circle</span>(x[d <span class="sc">&lt;</span> tol], y[d <span class="sc">&lt;</span> tol]) }</span>
+<span id="cb16-25"><a href="mls-qaqc.html#cb16-25" tabindex="-1"></a>  }</span>
+<span id="cb16-26"><a href="mls-qaqc.html#cb16-26" tabindex="-1"></a>  <span class="fu">c</span>(best, <span class="at">inlier_frac =</span> best_in <span class="sc">/</span> <span class="fu">length</span>(x))</span>
+<span id="cb16-27"><a href="mls-qaqc.html#cb16-27" tabindex="-1"></a>}</span>
+<span id="cb16-28"><a href="mls-qaqc.html#cb16-28" tabindex="-1"></a></span>
+<span id="cb16-29"><a href="mls-qaqc.html#cb16-29" tabindex="-1"></a>stems <span class="ot">&lt;-</span> slice<span class="sc">@</span>data <span class="sc">|&gt;</span></span>
+<span id="cb16-30"><a href="mls-qaqc.html#cb16-30" tabindex="-1"></a>  <span class="fu">filter</span>(cl <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-31"><a href="mls-qaqc.html#cb16-31" tabindex="-1"></a>  <span class="fu">group_by</span>(cl) <span class="sc">|&gt;</span></span>
+<span id="cb16-32"><a href="mls-qaqc.html#cb16-32" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">n</span>() <span class="sc">&gt;=</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-33"><a href="mls-qaqc.html#cb16-33" tabindex="-1"></a>  <span class="fu">group_modify</span>(<span class="sc">~</span>{</span>
+<span id="cb16-34"><a href="mls-qaqc.html#cb16-34" tabindex="-1"></a>    r <span class="ot">&lt;-</span> <span class="fu">ransac_circle</span>(.x<span class="sc">$</span>X, .x<span class="sc">$</span>Y)</span>
+<span id="cb16-35"><a href="mls-qaqc.html#cb16-35" tabindex="-1"></a>    <span class="fu">tibble</span>(<span class="at">x =</span> r[<span class="dv">1</span>], <span class="at">y =</span> r[<span class="dv">2</span>], <span class="at">dbh_cm =</span> <span class="dv">200</span> <span class="sc">*</span> r[<span class="dv">3</span>], <span class="at">inlier_frac =</span> r[<span class="dv">4</span>], <span class="at">n =</span> <span class="fu">nrow</span>(.x))</span>
+<span id="cb16-36"><a href="mls-qaqc.html#cb16-36" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb16-37"><a href="mls-qaqc.html#cb16-37" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-38"><a href="mls-qaqc.html#cb16-38" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dbh_cm), dbh_cm <span class="sc">&gt;=</span> <span class="dv">5</span>, dbh_cm <span class="sc">&lt;=</span> <span class="dv">250</span>, inlier_frac <span class="sc">&gt;=</span> <span class="fl">0.5</span>)</span>
+<span id="cb16-39"><a href="mls-qaqc.html#cb16-39" tabindex="-1"></a></span>
+<span id="cb16-40"><a href="mls-qaqc.html#cb16-40" tabindex="-1"></a>stems_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(stems, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>), <span class="at">crs =</span> proj_crs)</span></code></pre></div>
+</details>
+<div class="rmdtip">
+<p><strong>Improving DBH estimates:</strong></p>
+<ul>
+<li>Fit circles in <strong>several slices</strong> (for example 1.0 to 1.1, 1.2 to 1.4 and 1.5 to 1.6 m) and take the median, to reduce the effect of branches and bark irregularities.</li>
+<li>Remove clusters with a poor fit (a low inlier fraction) or with an arc covering less than about 180°, which means the stem was seen from one side only.</li>
+<li>Fitted DBH from MLS is usually within <strong>1 to 2 cm</strong> of tape DBH for well-scanned stems. Bias grows for small stems (&lt; 10 cm), stems hidden by understory, and on steep slopes (measure 1.3 m above the uphill ground).</li>
+</ul>
+</div>
+</div>
+<div id="step-5-match-to-field-trees-and-assess" class="section level2 hasAnchor" number="16.6">
+<h2><span class="header-section-number">16.6</span> Step 5: Match to field trees and assess<a href="mls-qaqc.html#step-5-match-to-field-trees-and-assess" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<details>
+<summary>
+Click to show the code
+</summary>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="mls-qaqc.html#cb17-1" tabindex="-1"></a>field_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(field, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>), <span class="at">crs =</span> proj_crs)</span>
+<span id="cb17-2"><a href="mls-qaqc.html#cb17-2" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="mls-qaqc.html#cb17-3" tabindex="-1"></a><span class="co"># Nearest neighbour within 1 m, and DBH within 30% (simple one-to-one greedy matching)</span></span>
+<span id="cb17-4"><a href="mls-qaqc.html#cb17-4" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">st_nearest_feature</span>(field_sf, stems_sf)</span>
+<span id="cb17-5"><a href="mls-qaqc.html#cb17-5" tabindex="-1"></a>d  <span class="ot">&lt;-</span> <span class="fu">st_distance</span>(field_sf, stems_sf[nn, ], <span class="at">by_element =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">as.numeric</span>()</span>
+<span id="cb17-6"><a href="mls-qaqc.html#cb17-6" tabindex="-1"></a>match <span class="ot">&lt;-</span> field <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a href="mls-qaqc.html#cb17-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mls_id =</span> nn, <span class="at">dist =</span> d,</span>
+<span id="cb17-8"><a href="mls-qaqc.html#cb17-8" tabindex="-1"></a>         <span class="at">dbh_mls =</span> stems<span class="sc">$</span>dbh_cm[nn]) <span class="sc">|&gt;</span></span>
+<span id="cb17-9"><a href="mls-qaqc.html#cb17-9" tabindex="-1"></a>  <span class="fu">filter</span>(dist <span class="sc">&lt;=</span> <span class="dv">1</span>, <span class="fu">abs</span>(dbh_mls <span class="sc">-</span> dbh_cm) <span class="sc">/</span> dbh_cm <span class="sc">&lt;=</span> <span class="fl">0.3</span>)</span>
+<span id="cb17-10"><a href="mls-qaqc.html#cb17-10" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="mls-qaqc.html#cb17-11" tabindex="-1"></a><span class="fu">c</span>(<span class="at">detection_rate =</span> <span class="fu">nrow</span>(match) <span class="sc">/</span> <span class="fu">nrow</span>(field),</span>
+<span id="cb17-12"><a href="mls-qaqc.html#cb17-12" tabindex="-1"></a>  <span class="at">dbh_bias_cm    =</span> <span class="fu">mean</span>(match<span class="sc">$</span>dbh_mls <span class="sc">-</span> match<span class="sc">$</span>dbh_cm),</span>
+<span id="cb17-13"><a href="mls-qaqc.html#cb17-13" tabindex="-1"></a>  <span class="at">dbh_rmse_cm    =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((match<span class="sc">$</span>dbh_mls <span class="sc">-</span> match<span class="sc">$</span>dbh_cm)<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb17-14"><a href="mls-qaqc.html#cb17-14" tabindex="-1"></a>  <span class="at">pos_rmse_m     =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(match<span class="sc">$</span>dist<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div>
+</details>
+<div class="rmdnote">
+<p>If matched pairs show a <strong>consistent shift</strong> (for example all MLS stems 0.8 m north-east of field positions), the field stem map is probably offset, since the MLS is tied to surveyed control. Estimate a 2D rigid transform from the matched pairs and apply it to the field map, rather than moving the MLS.</p>
+</div>
+</div>
+<div id="step-6-products" class="section level2 hasAnchor" number="16.7">
+<h2><span class="header-section-number">16.7</span> Step 6: Products<a href="mls-qaqc.html#step-6-products" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For each plot, save to <code>03_products/MLS/</code>:</p>
+<ul>
+<li>georeferenced, cleaned plot cloud (LAZ, full density) and a 1 to 2 cm thinned copy for fusion with ULS</li>
+<li>MLS DTM (0.25 m)</li>
+<li>stem table: position, DBH, fit quality, matched field tag (CSV or GeoPackage)</li>
+<li>QA record: checkpoint errors, ULS agreement, detection rate, DBH bias and RMSE.</li>
+</ul>
+</div>
+<div id="fusion-with-uls" class="section level2 hasAnchor" number="16.8">
+<h2><span class="header-section-number">16.8</span> Fusion with ULS<a href="mls-qaqc.html#fusion-with-uls" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>With both datasets in the same CRS and co-registered (Chapter <a href="georef.html#georef">13</a>):</p>
+<ul>
+<li><strong>Tree height:</strong> take heights from <strong>ULS</strong> (MLS often underestimates the tops of tall trees). Take stem attributes from <strong>MLS</strong>.</li>
+<li><strong>Complete tree clouds:</strong> merge MLS (stems, lower crown) and ULS (upper crown) for QSM and crown modelling.</li>
+<li><strong>DTM:</strong> MLS gives a dense ground under the canopy. Use it to check and improve the ULS DTM within plots.</li>
+</ul>
+
+</div>
+</div>
+
+
+
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="processing.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="integration.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": null,
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "section"
+}
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

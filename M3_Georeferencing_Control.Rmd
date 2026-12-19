@@ -1,0 +1,63 @@
+# MLS Georeferencing and Control {#georef}
+
+The Orbis has no GNSS receiver, so every scan starts in its own **local coordinate system**. To combine MLS with field stem maps, ULS or repeat surveys, each scan must be put into the project CRS. This chapter compares the options and explains how to set up control under canopy.
+
+## Options
+
+| Method | How | Accuracy (typical) | Pros | Cons |
+|---|---|---|---|---|
+| **A. Reference points (stop-and-go)** | Hold the scanner foot on surveyed markers during capture and record each in Stream | As good as the control survey (cm with good GNSS or total station) | Built into the Orbis workflow; automatic in Connect and SCENE; allows non-rigid correction of drift | Needs surveyed markers in or near every plot |
+| **B. Reflective targets** | Place targets on surveyed points; software detects them in the cloud | Similar to A | No need to stand on each point; good for checking | Targets must be detected reliably; more kit |
+| **C. Co-registration to ULS/ALS** | Align MLS to a georeferenced ULS cloud by cloud-to-cloud matching (ground and stems or lower canopy) | 5 to 20 cm horizontal, depending on overlap and ULS quality | No survey needed in the plot; ULS and MLS fit together | Relies on ULS accuracy; harder under very dense canopy |
+| **D. Stem-map matching** | Align MLS stem positions to an accurately surveyed stem map | Depends on the stem map | Uses existing plot data | Stem maps are often less accurate than MLS |
+
+::: {.rmdsetting}
+Our standard is **A, reference points, with at least 3 or 4 points per scan**, surveyed by GNSS in gaps or at the plot edge, and by total station traverse where GNSS is unreliable. We use **C, co-registration to ULS**, as an independent check and for fusion. Wherever possible, ULS checkpoints and MLS reference points use the **same markers**.
+:::
+
+## Coordinate reference system
+
+Use the **same CRS as the ULS project**, for example NAD83(CSRS) / UTM zone 10N (EPSG:3157) with CGVD2013 heights (EPSG:6647). Record the epoch if you work to cm level. Survey reference points directly in this CRS, or convert them before import.
+
+## Surveying reference points under canopy
+
+GNSS under forest canopy suffers from signal blockage and multipath. RTK fixes under canopy are often **false fixes** with dm-level errors, even when the receiver reports cm-level precision.
+
+Good practice:
+
+1. **Put markers where the sky is most open**: gaps, plot edges along roads, or windthrow openings. They do not need to be inside the plot, but they must be **within the scanned area** and spread around it (not in a line).
+2. **Survey with long occupations:**
+    - RTK: take at least 3 separate observations of at least 60 s each, re-initializing between them (switch off, or tilt the antenna to lose the fix). Accept the point only if the observations agree within 2 to 3 cm.
+    - Static GNSS: record at least 20 to 30 min per point, post-process with PPK against a base or CORS, or use CSRS-PPP for long sessions.
+3. **Where GNSS cannot be trusted**, run a **total station traverse** from two or more GNSS points in the open into the plot, and close the traverse.
+4. Mark each point permanently (rebar and cap, or a nail in a stump) for repeat surveys. Photograph and describe it.
+
+### Reference point layout
+
+- **At least 3, and preferably 4 to 6**, reference points per scan, spread around the scanned area, including both ends of long scans.
+- Avoid putting them all on one side or in a line, which leaves the rotation poorly constrained.
+- Keep **1 or 2 extra surveyed points as checkpoints**. Scan them but do not use them in the georeferencing, so you can measure the true accuracy.
+- For **non-rigid** georeferencing (to correct drift), points must be spread **along the whole trajectory**, not just at the start and end.
+
+## Recording reference points during capture
+
+According to the Orbis manual:
+
+- **With Stream:** stand the scanner with the **hole in its foot over the marker**, then confirm the reference point in Stream. Keep still until it is recorded.
+- **Without Stream:** place the scanner on the marker and hold the button until the LED flashes green, then walk at least 5 m away.
+- Connect can register two scans automatically when they share **3 or 4 or more matching reference points**.
+
+::: {.rmdtip}
+Write down the **order** in which you visited the reference points and their IDs (for example `RP1 → RP3 → RP2 → RP4`). The scanner records each stop as a numbered point. Matching them to surveyed IDs is the most common georeferencing mistake.
+:::
+
+## Co-registration with ULS (method C)
+
+When a georeferenced ULS cloud of the same plot exists (Part I of this guide):
+
+1. Process the MLS scan (Chapter \@ref(processing)). Georeference it roughly if you can (from reference points or a few stems identified in both).
+2. In **CloudCompare** (or SCENE's cloud-to-cloud registration), clip both clouds to the plot plus buffer.
+3. Use features both datasets see: **ground points (DTM), lower stems and large branches**, and open-area structure. Remove the upper canopy from the MLS (often sparse and noisy) and the understory from the ULS.
+4. Run a rough alignment (point picking, at least 4 pairs), then a **fine ICP** registration. Let it rotate and translate only. Do not allow scaling.
+5. Report the final RMS and check the alignment visually on profiles (cross-sections) through several stems and the ground.
+6. Save the 4 × 4 transformation matrix with the scan's metadata.

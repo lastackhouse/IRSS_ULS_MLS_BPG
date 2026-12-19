@@ -1,0 +1,119 @@
+# Processing in DJI Terra {#terra}
+
+DJI Terra turns the raw payload data into a georeferenced point cloud. It solves the trajectory from RTK or PPK, GNSS and IMU, applies the calibration, colours the points from the RGB photos and writes LAS/LAZ. It can also classify ground and make a DEM, but for forest work we redo ground classification in R (Chapter \@ref(uls-qaqc)), where we can tune and document it.
+
+## Licences and hardware
+
+- **Licence:** since DJI Terra **5.1.0** (November 2025), **LiDAR point cloud reconstruction is free**. Standard and Flagship licences add photogrammetry, cluster processing and Gaussian splatting.
+- **Operating system:** Windows 10 or later, 64-bit only. There is no macOS version.
+- **GPU:** an NVIDIA card is required. The minimum is 4 GB of GPU memory; an RTX 2070 or better is recommended. L3 dataset optimization (Terra 5.3.5) needs 8 GB or more of free GPU memory and compute capability 8.0 or higher.
+- **RAM:** 32 GB minimum, 64 GB or more recommended.
+- **Disk:** fast NVMe SSD with plenty of free space. Terra checks for about 200 GB free at startup.
+
+::: {.rmdwarning}
+Terra versions matter. Major changes since 5.0 include POS processing with local PPK (5.1.0), LAS 1.4 and LAZ 1.4 output (5.3.0) and L3 dataset optimization (5.3.5). Within a campaign, **process all plots with the same Terra version**. Record the version in the processing log.
+:::
+
+## Folder preparation
+
+1. Copy the mission folders (unchanged) into the campaign's `01_raw/ULS/` directory (Chapter \@ref(data-management)).
+2. Put the base station observation files (D-RTK 3 DAT, your own receiver's RINEX, or CORS RINEX) in `01_raw/GNSS_base/`, together with the PPP report if you have one.
+3. Have the final base station coordinates to hand, in the same datum you used in the field.
+
+## Creating the LiDAR mission
+
+1. Open DJI Terra → **New Mission** → **LiDAR Point Cloud** (named **LiDAR Point Cloud Reconstruction** in newer versions).
+2. Name it `PLOT_017_2026-07-14_L3`, or `SITE_A_2026-07-14_L3` for multi-plot missions.
+3. **Import** the mission folder(s). Several folders from the same day and sensor can be merged in one mission, for example the main grid and the crosshatch grid.
+4. The trajectory and real-time point cloud appear on the map. Check that coverage matches the plan.
+
+## POS processing and PPK
+
+If the flight stayed in RTK FIX throughout and the base coordinates were correct, you can process directly. Otherwise:
+
+1. Open **POS Processing Settings** (Terra 5.1 and later) or **Base Station Center Point Settings** (older versions).
+2. Choose **Local PPK**. **Add the base station files** (D-RTK 3 DAT, or RINEX observation and navigation files).
+3. Enter the **base station centre point coordinates**: latitude, longitude and ellipsoidal height of the antenna phase centre (or ground mark plus antenna height, depending on the dialog). These must be your **final** coordinates (PPP or a known monument).
+4. Run POS processing and check the solution report: most epochs should be fixed.
+
+::: {.rmdtip}
+**Fixing a wrong base position.** If the field base was set from an autonomous fix, the whole dataset is shifted. Reprocess with PPK, using the same base observations but the **PPP-corrected centre point**, to remove the shift. This is why we log base data on every flight.
+:::
+
+## Point cloud settings
+
+```{r terra-settings, echo=FALSE}
+ts <- data.frame(
+  Setting = c("Point cloud density", "Point cloud effective distance range", "Optimize Point Cloud Accuracy",
+              "Smooth Point Cloud", "Ground point classification", "DEM / DSM",
+              "Output coordinate system", "Geoid / height", "Output format", "Merge output",
+              "Reconstruction blocking", "Trajectory trimming"),
+  `Our setting` = c("High (100%)",
+                    "Min about 3 m; max about 2–2.5 × AGL (e.g. 200 m at 80 m AGL)",
+                    "On",
+                    "Off",
+                    "Off, or on with forest settings, for a quick look only",
+                    "Off (made later in R)",
+                    "Known coordinate system: NAD83(CSRS) / UTM zone 10N (EPSG:3157), or your project CRS",
+                    "Orthometric: CGVD2013 via CGG2013a, or ellipsoidal if you convert later",
+                    "LAS 1.4 (Terra 5.3 and later), or LAS / LAZ",
+                    "On for one plot; per-block for large areas",
+                    "Block by memory (default) for large missions",
+                    "Trim the takeoff, transit and landing segments"),
+  Why = c("Keep every point. Thin later if needed",
+          "Removes very close points (aircraft, noise) and long-range oblique points with large footprints and lower accuracy",
+          "Optimizes strip alignment using the overlap. Improves relative accuracy",
+          "Smoothing can flatten fine canopy and understory structure",
+          "Terra's filter is tuned for open terrain; forest DTMs are better made with CSF or PMF in R",
+          "Better control over interpolation and resolution",
+          "Must match the field, checkpoint and MLS data. Terra's default output is WGS84",
+          "Keep the vertical datum consistent across all datasets",
+          "LAS 1.4 keeps the extended return number and classification fields needed for > 7 returns",
+          "Simplifies plot workflows",
+          "Prevents memory errors",
+          "Smaller files; drops low-quality points from turns"),
+  check.names = FALSE)
+knitr::kable(ts, caption = "DJI Terra LiDAR reconstruction settings for forest plots.")
+```
+
+### Notes on specific settings
+
+**Point cloud effective distance range.** Terra 5.0.2 and later let you set this range. Points past the maximum range come from very oblique, long-range measurements, with large footprints and lower accuracy. For plot work flown at 60 to 100 m, a maximum of about 200 m is reasonable. Lower it if strip edges look noisy.
+
+**Optimize Point Cloud Accuracy.** This option uses the overlap between strips to refine the trajectory and reduce misalignment between strips. Leave it **on**. DJI's L3 accuracy specifications are measured with it enabled.
+
+**Smooth Point Cloud.** Smoothing has been off by default since Terra 5.0.2. Keep it off for forests: thin branches and understory are exactly what smoothing removes.
+
+**Ground classification in Terra (optional).** If you use Terra's ground classification for a quick DTM, choose the ground type that matches the terrain (for example a steep-slope setting in mountain stands). Reduce the maximum building or object size, since there are no buildings in a forest. Then compare with the R-based DTM. Parameter names and defaults have changed between versions, so record the values you used.
+
+**Coordinate system.** Choose **Known Coordinate System** and the exact EPSG code. If you entered NAD83(CSRS) coordinates for the base in the field, check how your Terra version treats the input datum. Test once against checkpoints so that **no unnecessary datum transformation** is applied (Chapter \@ref(positioning)).
+
+## Outputs
+
+After processing, the mission folder contains (paths differ by version):
+
+- `lidars/terra_las/cloud_merged.las` (or `.laz`): the point cloud. Points are coloured if photos were imported.
+- the trajectory file (`.out` or similar) and the POS processing report.
+- the **quality report** (HTML or PDF): trajectory accuracy, strip consistency and point density.
+- optionally the DEM (GeoTIFF) and ground-classified LAS.
+
+Copy the point cloud to `02_processed/ULS/terra/` and rename it with the plot ID, date and sensor, for example `PLOT017_20260714_L3_terra.las`.
+
+## Reading the quality report
+
+| Check | Acceptable | Action if not |
+|---|---|---|
+| POS solution | Mostly fixed epochs (RTK or PPK) | Reprocess with PPK, or with another base or CORS |
+| Strip offset, vertical | ≤ 3–5 cm between overlapping strips | Check the IMU calibration segments were flown; check Optimize Accuracy was on |
+| Coverage | Plot and buffer fully covered, no gaps | Refly missing lines |
+| Point density | Meets the target in Table \@ref(tab:density-targets) | Adjust altitude, speed or overlap next time; refly if critical |
+
+## Batch processing many plots
+
+- Name missions consistently. Process overnight in one Terra project per day of flights.
+- Keep a **processing log** (spreadsheet): plot ID, mission folder, Terra version, POS method (RTK or PPK), base coordinates used, settings, output file, quality report verdict, operator.
+- For hundreds of plots, Terra's cluster mode (Standard and Flagship licences since 5.1) can share processing across workstations.
+
+## Alternative and complementary software
+
+DJI Terra is the only tool that reads the DJI raw formats directly. Some third-party packages (for example LP360 and others) use Terra's trajectory output for advanced strip adjustment or for adjustment with GCPs. Consider them if checkpoint errors show systematic tilts or offsets that Terra cannot remove.

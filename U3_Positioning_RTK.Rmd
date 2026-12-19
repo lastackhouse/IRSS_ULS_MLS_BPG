@@ -1,0 +1,94 @@
+# Positioning: RTK, PPK and Base Station Setup {#positioning}
+
+Point positions in a DJI LiDAR dataset come from the **trajectory**: GNSS for position and the IMU for attitude. Any trajectory error moves every point. Positioning is therefore the single most important part of the setup for accurate, repeatable ULS.
+
+## Concepts
+
+### Absolute versus relative accuracy
+
+- **Relative accuracy:** how well points agree with each other (for example, overlapping strips line up). It depends on RTK FIX, IMU calibration and boresight calibration.
+- **Absolute accuracy:** how well points agree with true coordinates. It also depends on **how accurately the base station's own coordinates are known**. RTK corrections are only as good as the coordinates given to the base. If the base is placed with an autonomous (single-point) fix, which DJI specifies at about 1.5 m horizontal and 3 m vertical for the D-RTK 3, the whole dataset is shifted by that error, even though it looks perfectly consistent.
+
+For repeat surveys and fusion with MLS and field data, **absolute accuracy matters**. Always give the base coordinates known to cm level.
+
+### RTK, network RTK and PPK
+
+| Method | How it works | Pros | Cons | When to use |
+|---|---|---|---|---|
+| **RTK with a D-RTK 3 base** | The base sends corrections to the aircraft over the DJI radio link | Works without cellular coverage; FIX in real time | Base coordinates must be known; the radio link can drop in steep or forested terrain | **Default** for remote forest plots |
+| **Network RTK (NTRIP)** | The controller streams corrections from a CORS network over cellular | No base to carry; tied to a national datum | Needs cell coverage; accuracy falls with distance to the nearest station | Near roads or towns with coverage |
+| **PPK** | Base observations are logged and applied to the trajectory in DJI Terra | Robust to radio dropouts; can use CORS data | Extra processing steps; the base must log | **Always log** as a backup; main method where links are poor |
+
+::: {.rmdsetting}
+We fly **RTK from a D-RTK base set over a point with known coordinates**, and we **log the base raw data on every flight**. If the RTK link drops or the base coordinates turn out to be wrong, we reprocess with PPK in DJI Terra using the corrected base coordinates.
+:::
+
+## Coordinate reference system (CRS)
+
+Choose the CRS before the campaign and use it in every step: base coordinates, Terra output, checkpoints, field data and MLS. A typical choice for British Columbia:
+
+- **Horizontal:** NAD83(CSRS) / UTM zone 10N (EPSG:3157). Use zone 9N or 11N where appropriate. Write down the **reference epoch** (for example 2010.0) if you work to cm level, because coordinates in North America drift by 1 to 2 cm per year relative to ITRF.
+- **Vertical:** CGVD2013 orthometric heights (EPSG:6647), computed from ellipsoidal heights with the **CGG2013a** geoid model.
+
+::: {.rmdwarning}
+**DJI uses WGS84 internally.** RTK positions are only "WGS84" in name: in practice they are in whatever frame the base or network coordinates are in. If you enter NAD83(CSRS) coordinates for the base, the trajectory is in NAD83(CSRS), and in Terra you should treat the output as that datum. Do **not** let Terra apply a WGS84 → NAD83 transformation on top of that, or the data will move by about 1 to 2 m. Test your whole chain once over surveyed checkpoints and record the correct Terra settings.
+:::
+
+## Establishing base station coordinates
+
+Choose one of these, in order of preference:
+
+1. **Set the base over an existing survey monument or a point you surveyed earlier** (a geodetic control monument, or your own rebar-and-cap pin from a previous campaign). Enter its coordinates in the base settings.
+2. **Survey the base point the same day** with network RTK from your survey receiver (the D-RTK 3 rover mode works too), then enter those coordinates.
+3. **Static occupation with CSRS-PPP:** log the base (or a separate receiver over the same point) for **at least 2 hours, and ideally the whole field day**. Process it with [NRCan CSRS-PPP](https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/ppp.php). Rapid products are available within about a day, and final products after about two weeks. Use the PPP coordinates for PPK in Terra. This is the standard method in remote areas.
+4. **Average the D-RTK's autonomous position**, then correct it afterwards. Fly with the averaged position in RTK, then reprocess with PPK in Terra after updating the base centre point to the PPP coordinates.
+
+Install a **permanent pin** (rebar with a cap, or a nail in bedrock) at base sites you will revisit, and photograph and describe it in the site log. Setting up over the same pin each campaign removes one of the largest sources of error between surveys.
+
+## D-RTK 3 setup
+
+1. Set up the tripod, or the self-locking survey pole on a bipod, over the point. **The top of the D-RTK 3 must be level.** Measure the antenna height.
+2. Power on and select **Base Station (Broadcast) Mode**.
+3. On the aircraft (DJI Pilot 2): **RTK settings → RTK service type: D-RTK Base Station** and connect. In broadcast mode several aircraft can use one base.
+4. Enter or check the base coordinates. The D-RTK 3 can calibrate its position from network RTK if internet is available; otherwise enter known or surveyed coordinates.
+5. **Do not move the base** after setup. The D-RTK 3 watches for movement, and operation only resumes after its position is updated.
+6. Use **Relay Station Mode** (Matrice 4E/4T and supported aircraft) only when you need the extra link range. For forest plots near the launch site, broadcast mode is normal.
+
+::: {.rmdtip}
+**Raw data for PPK.** The D-RTK 3 records raw satellite observations as RTCM 3.2 **DAT** files each time it is powered on and off in base or relay mode. After the field day, connect the D-RTK 3 to a computer with USB-C and copy the DAT files for each flight. DJI Terra 4.4 and later can import them directly for local PPK. Keep the base on for the whole field day rather than cycling power, so one continuous file covers all flights.
+:::
+
+## D-RTK 3 units (IRSS FAQ) {#drtk3-faq}
+
+::: {.rmdfaq}
+As mentioned, the M400 only uses the new D-RTK 3 units. These units can be used both as a Base Station (i.e. a typical RTK setup) or as a rover (i.e. sort of like a Trimble, but georeferenced to the same base station as your drone).
+
+The D-RTK 3 offers two modes: Base Station and Rover Station. Press button 3 times to switch between modes. When flying the M400 with a D-RTK 3 as a base station, ensure it is in Base Station mode (green M) and that satellites received has reached >30 (green). So you want double green.
+:::
+
+```{r drtk3-modes, echo=FALSE, out.width="80%", fig.cap="D-RTK 3 operating modes and satellite colors."}
+knitr::include_graphics("Photos_and_figures/faq_fig5_DRTK3_modes.png")
+```
+
+::: {.rmdnote}
+DJI's M400 specification page lists both the D-RTK 3 Multifunctional Station and the D-RTK 2 Mobile Station as compatible RTK stations. The lab's units are set up with the D-RTK 3, and the FAQ reflects that. Check with current firmware before planning to use a D-RTK 2 with the M400.
+:::
+
+## Network RTK (NTRIP)
+
+Where there is cellular coverage, network RTK through the controller avoids setting up a base:
+
+1. Insert a SIM or a DJI Cellular Dongle in the remote controller, or tether to a hotspot.
+2. **RTK settings → Custom Network RTK**: enter the caster host, port, mountpoint and credentials.
+3. Check which datum the network broadcasts (provincial networks in Canada often broadcast NAD83(CSRS) at a given epoch). Record it.
+4. Keep the plot within about 20 to 30 km of the nearest reference station, or use a VRS mountpoint.
+
+Even with NTRIP, log a **local base** or use **CORS RINEX** for PPK in case cellular service drops during a flight.
+
+## Checkpoints and GCPs
+
+DJI Terra's LiDAR workflow does **not** use GCPs to adjust the point cloud. Use surveyed points as **checkpoints** to measure accuracy, and if a systematic offset turns up, correct it afterwards (Chapter \@ref(uls-qaqc)).
+
+::: {.rmdsetting}
+At each site or group of plots we survey **at least 5 hard-surface checkpoints** in openings (road surfaces, gravel pads, large flat targets), to 2 cm or better. Where possible we add **3 or more under-canopy checkpoints**, surveyed by static GNSS with PPP, or by traverse, to test the DTM under the canopy. The vertical RMSE on open checkpoints should be **≤ 5 cm** for the L3 when flown at 60 to 120 m.
+:::

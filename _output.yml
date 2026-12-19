@@ -1,0 +1,16 @@
+bookdown::gitbook:
+  css: style.css
+  split_by: chapter
+  config:
+    toc:
+      collapse: section
+      before: |
+        <li><a href="./">IRSS ULS &amp; MLS Best Practices</a></li>
+      after: |
+        <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+    edit: null
+    download: null
+    sharing:
+      facebook: false
+      twitter: false
+      github: false

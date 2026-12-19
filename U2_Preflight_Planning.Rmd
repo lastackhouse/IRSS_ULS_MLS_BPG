@@ -1,0 +1,154 @@
+# ULS Preflight Planning {#uls-preflight}
+
+## Regulations (Canada)
+
+Drone operations in Canada fall under Part IX of the Canadian Aviation Regulations. The M400 (about 9.7 kg with battery, plus the L3) is a **small RPAS (250 g to 25 kg)**, so you need:
+
+- a **Pilot Certificate – Advanced Operations** for flights in controlled airspace or near bystanders. Forest plots are often in uncontrolled airspace, but the advanced certificate is the practical standard for research crews.
+- the aircraft registered with Transport Canada, with the registration number marked on it.
+- a site survey, flight logs and maintenance records, kept and available in the field.
+- a NAV CANADA authorization (NAV Drone) for controlled airspace.
+
+Expanded rules took effect on **4 November 2025**. They add a **Level 1 Complex Operations** certificate for lower-risk beyond visual line-of-sight (BVLOS) flight, extended visual line-of-sight (EVLOS) and sheltered operations, and new rules for medium RPAS (25 to 150 kg). Plot-scale LiDAR missions normally stay within VLOS. Check the [Transport Canada summary of changes](https://tc.canada.ca/en/aviation/drone-safety/2025-summary-changes-canada-drone-regulations) and talk to your organization's flight operations lead before planning anything beyond VLOS.
+
+::: {.rmdwarning}
+In closed forest, the pilot often cannot see the aircraft over a plot 100 to 200 m away. Plan launch sites, and visual observers where needed, **to keep VLOS**, or run the mission under the correct BVLOS certificate.
+:::
+
+Outside Canada, follow your national rules (for example the FAA's Part 107 in the US, or EASA in the EU, where the M400 is C3 certified).
+
+## Define what each plot needs
+
+Before you plan flights, write down the **minimum product** each plot must support. This sets the density, the scan mode and whether you need crosshatch passes.
+
+```{r density-targets, echo=FALSE}
+dt <- data.frame(
+  Objective = c("Area-based inventory (heights, cover, volume models)",
+                "Individual tree detection, crown delineation",
+                "Sub-canopy DTM in dense conifer stands",
+                "Stem or understory structure from ULS (exploratory)",
+                "Repeat surveys for height growth"),
+  `Suggested min. density (pts/m², all returns)` = c("50–100", "300–500", "500+ (and ≥ 5–10 ground pts/m²)", "1,000+", "Same as the baseline survey"),
+  `Typical settings` = c("80–100 m AGL, 50% side overlap, single direction",
+                         "60–80 m AGL, 60–70% side overlap",
+                         "60–80 m AGL, 70% side overlap plus crosshatch; repetitive or linear scan",
+                         "40–60 m AGL, crosshatch, non-repetitive or star-shaped scan, slow speed",
+                         "Repeat the baseline flight plan exactly (export and reuse the KMZ)"),
+  check.names = FALSE)
+knitr::kable(dt, caption = "Starting targets by objective. Densities are practical planning values from the ULS forestry literature and our experience, not hard thresholds.")
+```
+
+## Plot geometry and buffers
+
+Each plot needs data **well beyond its boundary**:
+
+- Crowns of trees rooted inside the plot spread past its edge.
+- Edge-of-swath data are noisier and less dense, and IMU calibration turns happen outside the area. Do not let the plot sit at the edge of the swath.
+- ITD algorithms are unreliable near tile edges.
+
+::: {.rmdsetting}
+Our flight area is the plot plus a buffer of at least **30 m, or the dominant tree height**, whichever is larger. A 17.84 m radius plot (0.1 ha) in a 35 m tall stand becomes a flight box of about 106 × 106 m. In DJI Pilot 2 the Area Route margin can extend the route automatically (Chapter \@ref(flight-planning)). We still draw the buffered box ourselves, in GIS, as a KML.
+:::
+
+```{r plot-buffer-fig, echo=FALSE, fig.cap="Plot, buffer and flight lines for a single 0.1 ha circular plot. Flight lines run past the buffer so that IMU turns and the edges of the swath fall outside the area of interest.", fig.width=6, fig.height=6, out.width="70%"}
+par(mar = c(1, 1, 2, 1))
+r <- 17.84; buf <- 35; half <- r + buf
+plot(NA, xlim = c(-90, 90), ylim = c(-90, 90), asp = 1, axes = FALSE, xlab = "", ylab = "",
+     main = "Plot (0.1 ha) + 35 m buffer, 7 flight lines")
+rect(-half, -half, half, half, border = "darkgreen", lwd = 2, lty = 2)
+th <- seq(0, 2 * pi, length.out = 200)
+polygon(r * cos(th), r * sin(th), col = adjustcolor("forestgreen", 0.35), border = "darkgreen", lwd = 2)
+xs <- seq(-half - 8, half + 8, length.out = 7)
+for (i in seq_along(xs)) {
+  arrows(xs[i], if (i %% 2) -85 else 85, xs[i], if (i %% 2) 85 else -85,
+         length = 0.08, col = "steelblue", lwd = 1.5)
+}
+for (i in 1:6) {
+  y <- if (i %% 2) 85 else -85
+  lines(c(xs[i], xs[i + 1]), c(y, y), col = "steelblue", lwd = 1.5)
+}
+points(0, 0, pch = 3, cex = 1.5, lwd = 2)
+text(0, -r - 6, "plot centre", cex = 0.8)
+text(half - 2, half + 5, "buffered flight area", adj = 1, cex = 0.8, col = "darkgreen")
+text(80, -88, "overrun for IMU turns", cex = 0.7, col = "steelblue", adj = 1)
+```
+
+### Getting accurate plot coordinates
+
+ULS data positioned to ±5 cm are only useful if the **plot centres and stem maps** are equally accurate. Under canopy, consumer GNSS (and even survey GNSS) can be wrong by 2 to 10 m. Choose one of these approaches:
+
+1. Survey plot centres with long static GNSS occupations (at least 20 to 30 min) and post-process them (PPK or CSRS-PPP), or run a total station traverse from control in a nearby opening.
+2. Put **reference targets** in nearby openings, survey them with RTK, and tie the plot centre to them by bearing and distance.
+3. Accept approximate centres, then **co-register the field stem map to the ULS** (or MLS) stem positions afterwards (Chapter \@ref(mls-qaqc)).
+
+## Season, phenology and timing
+
+- **Deciduous and mixed stands:** fly **leaf-off** for the best DTM and stem detection, and **leaf-on** for crown metrics. Record the phenology stage in the flight log. Never mix leaf-on and leaf-off data inside one ABA model.
+- **Conifer stands:** usable all year. Avoid fresh snow on the canopy, which changes the returns. Snow on the ground raises the apparent DTM.
+- **Time of day:** LiDAR works independently of sunlight. If you also need RGB colourization or an orthomosaic, fly from late morning to mid-afternoon for consistent illumination and short shadows. The L3 cameras still need daylight for colour.
+- **Repeat surveys:** fly at the same time of year (± 2 weeks) and with the same flight plan, sensor and settings as the baseline.
+
+## Weather {#weather}
+
+| Factor | Limit for data quality (stricter than the aircraft's rating) | Why |
+|---|---|---|
+| Wind at canopy height | **≤ 5–6 m/s** (about 20 km/h). Stop when tree tops sway visibly | Moving crowns blur the point cloud, especially in the overlap between lines and passes |
+| Gusts | ≤ 8 m/s | Attitude corrections add noise and can trigger IMU warnings |
+| Precipitation | None | Wet foliage and rain droplets cause false returns and lower ranging performance (above all at 1535 nm) |
+| Fog or low cloud | None | False returns and loss of range |
+| Temperature | Within the battery range. Pre-warm batteries below 10 °C | Cold batteries sag and shorten flights |
+| Kp index (geomagnetic) | ≤ 5 | Degrades GNSS and RTK |
+
+## Site reconnaissance
+
+From maps and imagery before the trip, or on foot on arrival:
+
+- **Takeoff and landing zone:** an opening of at least 10 × 10 m with clear sky above, ideally with a view of the plot. Note the **tallest tree near the route** so you can set the safe takeoff altitude.
+- **Base station site:** open sky (no obstruction above about 15° elevation), stable ground, away from vehicles and metal. Use a site you can come back to if the same plots will be flown again.
+- **Terrain relief** across the flight area. Above about 30 m of relief, use terrain follow (Section \@ref(flight-plan-faq)).
+- **Hazards:** power lines, towers, snags taller than the canopy, wildlife, other airspace users, and road traffic at the launch site.
+- **Access:** carrying a generator, batteries and base kit to the plot. Plan where vehicles will park.
+
+## Recommendations for the day before a flight (IRSS FAQ) {#day-before-faq}
+
+::: {.rmdfaq}
+**Ensure everything is charged**
+
+*Drone batteries*
+
+- Charge in the case
+- Will charge one at a time; when one battery finishes charging, the next will start
+- Drone case must be set to the "on" button (switch in the bottom right corner is clicked to the power symbol; page 12 of the DJI M400 slides)
+
+*Drone controller*
+
+- Controller charges with a USB-C. Use a wall plug for faster charging, but a computer or laptop will work in a pinch
+- Backup battery in the back of the controller should be removed and stored in the drone battery box at the end of a day in the field. Battery box will charge this drone external battery (same style as the old D-RTK 2 batteries) in one of the two small slots next to the power button)
+
+*D-RTK 3*
+
+- Unlike D-RTK 2 version, D-RTK 3 units charge with USB-C
+- Blinking yellow indicates charging state; blinking green indicates done charging
+- Charging takes ~ 3 hours for full charge
+- Use associated DJI Enterprise app to check D-RTK 3 power levels
+
+**Ensure you have flight plans loaded**
+
+See section 2 for flight plan selection.
+
+If you plan ahead with internet connection, you will continue to have the satellite imagery basemap loaded on your flight plan even without internet. This can help guide minor adjustments in the field.
+
+**Ensure data is backed up and the CFexpress card is wiped**
+
+Best practice is to wipe the SD card or CFexpress card nightly to ensure there is enough room to collect data the following day and so that you have your data safely backed up. We recommend bringing an external hard drive on fieldwork to back up all data overnight. Ensure you have the CFexpress adaptor to connect to the field laptop!
+
+**Ensure firmware is updated**
+
+The day or night before your first flight of a field trip, turn the drone on with the L3 mounted. The controller will let you know if anything needs to be updated (batteries, L3, controller, M400). If there is an update, ensure you hit **update all firmware.**
+:::
+
+"Section 2" in the FAQ refers to its flight plan section, which is Section \@ref(flight-plan-faq) in this guide.
+
+## Campaign plan template
+
+The `Example_Documents/` folder has a campaign plan template with these fields: plots and their buffered KMLs; target density and settings per plot; base station point and coordinates; CRS; crew roles (pilot in command, visual observer, ground and base operator); daily schedule; battery plan; data backup plan; emergency plan. Fill it in for every campaign.

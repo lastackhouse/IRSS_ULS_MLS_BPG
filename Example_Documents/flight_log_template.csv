@@ -1,0 +1,1 @@
+date,plot_id,mission_folder,aircraft,payload,payload_serial,takeoff_time,landing_time,battery_ids,AGL_m,speed_ms,side_overlap_pct,scan_mode,returns,sampling_rate_khz,crosshatch_yn,rtk_source,rtk_fix_throughout_yn,wind_ms,precip,temp_c,phenology,pic,vo,issues

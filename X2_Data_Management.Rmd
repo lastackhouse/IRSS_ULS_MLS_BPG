@@ -1,0 +1,56 @@
+# Data Management {#data-management}
+
+ULS and MLS campaigns produce large volumes of data. An L3 mission or an Orbis plot scan can be several GB raw, and much more once processed. A single shared structure makes it possible to find, reprocess and fuse data years later.
+
+## Folder structure
+
+```
+PROJECT/
+├── 00_project/
+│   ├── plots/                # plot centres, stem maps, buffered KMLs, MLS walking paths
+│   ├── control/              # surveyed markers: checkpoints (ULS) and reference points (MLS)
+│   ├── base_stations/        # pin descriptions, final coordinates, PPP reports
+│   └── flight_plans/         # exported KMZ routes (reuse for repeat surveys)
+├── 01_raw/
+│   ├── ULS/YYYY-MM-DD/       # untouched DJI mission folders
+│   ├── GNSS_base/YYYY-MM-DD/ # D-RTK DAT / RINEX
+│   └── MLS/YYYY-MM-DD/       # untouched Orbis ZIP archives (.geoslam + .params)
+├── 02_processed/
+│   ├── ULS/terra/            # Terra projects and LAS output
+│   ├── ULS/normalized/       # cleaned, normalized, clipped LAZ
+│   ├── MLS/scene/            # SCENE projects
+│   ├── MLS/connect/          # Connect projects (if used)
+│   └── MLS/export/           # georeferenced E57 / LAZ
+├── 03_products/
+│   ├── ULS/                  # DTM, CHM, metrics, trees
+│   ├── MLS/                  # DTM, stem tables, thinned clouds
+│   └── fused/                # combined tree attributes, merged clouds
+├── 04_logs/                  # flight, base, MLS field, processing logs; QA table
+└── Scripts/
+```
+
+## Naming
+
+`<PLOTID>_<YYYYMMDD>_<SENSOR>_<STAGE>.<ext>`, for example `PLOT017_20260714_L3_terra.las` or `PLOT017_20260714_MLS_georef.laz`.
+
+- Use ISO dates so files sort in time order. No spaces or special characters.
+- **Never rename files inside DJI mission folders or Orbis ZIP archives.** Rename only the parent folder.
+- Keep plot IDs **identical** across ULS, MLS and field data.
+
+## Metadata
+
+Every point cloud you deliver should have a record (a sidecar YAML or a row in the processing log) with:
+
+- plot ID, date, time window, phenology
+- instrument, serial numbers, firmware and app versions
+- acquisition settings: ULS flight parameters, or MLS path design, Flash scans and reference points
+- positioning or georeferencing method, control used, residuals and checkpoint errors
+- processing software, version and settings
+- CRS (horizontal and vertical EPSG codes) and epoch.
+
+## Storage and archiving
+
+- Keep **raw data forever**. Processing software improves, and reprocessing can recover accuracy.
+- Keep two copies on separate media, one off site or in the cloud.
+- Store point clouds as **LAZ** (LAS 1.4) or E57. Store rasters as Cloud-Optimized GeoTIFF.
+- At the end of a project, deposit the processed data with a DOI.

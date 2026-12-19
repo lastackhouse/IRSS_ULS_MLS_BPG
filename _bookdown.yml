@@ -1,0 +1,33 @@
+book_filename: "IRSS_ULS_MLS_BPG"
+output_dir: docs
+delete_merged_file: true
+edit: null
+view: null
+language:
+  ui:
+    chapter_name: "Chapter "
+rmd_files:
+  - index.Rmd
+  - 00a_Introduction.Rmd
+  - 00b_IRSS_Lab_Notes.Rmd
+  - X0_Glossary.Rmd
+  - U1_Equipment.Rmd
+  - U2_Preflight_Planning.Rmd
+  - U3_Positioning_RTK.Rmd
+  - U4_Flight_Planning.Rmd
+  - U5_Field_Operations.Rmd
+  - U6_DJI_Terra_Processing.Rmd
+  - U7_QAQC.Rmd
+  - M1_Equipment.Rmd
+  - M2_Preflight_Planning.Rmd
+  - M3_Georeferencing_Control.Rmd
+  - M4_Field_Operations.Rmd
+  - M5_Processing_SCENE_Connect.Rmd
+  - M6_QAQC.Rmd
+  - X1_Integration.Rmd
+  - X2_Data_Management.Rmd
+  - X3_Checklists.Rmd
+  - X4_References.Rmd
+
+# Build:   bookdown::render_book("index.Rmd")
+# Preview: browseURL("docs/index.html")

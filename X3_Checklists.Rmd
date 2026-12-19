@@ -1,0 +1,103 @@
+# Checklists {#checklists}
+
+Print these and keep them in the field kit. Editable versions are in `Example_Documents/`.
+
+## ULS (drone) checklists
+
+
+
+### Before the trip (office)
+
+- [ ] Campaign plan done: plots, buffered KMLs, density targets, settings, CRS
+- [ ] Flight routes built in DJI Pilot 2 and exported as KMZ, named by plot
+- [ ] Airspace checked; NAV Drone authorization obtained if needed; site surveys written
+- [ ] All firmware updated together on Wi-Fi; release notes read; versions recorded
+- [ ] Base station coordinates ready (known pin or plan for PPP)
+- [ ] Batteries charged (TB100s in the case, controller and its WB37, D-RTK 3s, survey GNSS); new TB100s activated (needs wifi)
+- [ ] CFexpress Type B card backed up and wiped; CFexpress adapter packed; backup SSDs have space
+- [ ] Generator or power station fuelled and tested; charging station packed
+- [ ] Checkpoint targets, tripod, tape, survey pole, pin and cap supplies packed
+- [ ] Weather forecast checked: wind at canopy height, precipitation, Kp
+
+### On site, before the first flight
+
+- [ ] Briefing: roles, plot order, emergency plan, go/no-go limits
+- [ ] D-RTK 3 set up over the pin, levelled, antenna height measured, Base Station mode (green M) and >30 satellites (green); running ≥ 20 min before takeoff
+- [ ] Checkpoint targets laid out and surveyed
+- [ ] Aircraft assembled; payload on the correct port; lens and LiDAR window clean; propellers checked
+- [ ] Power on: controller, then aircraft; L3 self-check passed
+- [ ] RTK FIX with cm-level accuracy
+- [ ] Route loaded; payload settings match the plan; safe takeoff and RTH altitude above the canopy
+- [ ] CFexpress card inserted and has room
+
+### After each flight
+
+- [ ] Wait for the payload to finish writing before powering off
+- [ ] Mission folder present with all file types
+- [ ] Flight log filled in: plot, folder, times, batteries, RTK status, wind, issues
+- [ ] Batteries swapped and put on charge
+
+### End of day
+
+- [ ] Base logging stopped; DAT/RINEX files copied
+- [ ] All cards copied to **two** drives; file counts and sizes checked
+- [ ] Flight log and base log complete
+- [ ] Quick look at the real-time point cloud for each plot; refly list for tomorrow
+- [ ] Batteries set to storage or charge level as needed
+
+### Processing (office)
+
+- [ ] Raw folders copied unchanged into `01_raw/`
+- [ ] Final base coordinates (PPP or known pin) entered in Terra
+- [ ] RTK or PPK chosen and documented
+- [ ] Terra settings as in Table \@ref(tab:terra-settings); same Terra version for the whole campaign
+- [ ] Quality report reviewed: POS, strip offsets, coverage, density
+- [ ] R QA: CRS, noise, checkpoint RMSE, ground density, density per plot
+- [ ] Products written; processing log and QA table updated
+
+
+## MLS (FARO Orbis) checklists
+
+### Before the trip
+
+- [ ] Campaign plan done: plots, path designs, Flash positions, reference point layout, CRS
+- [ ] Reference points surveyed (or a survey day planned) and coordinates exported to CSV
+- [ ] Firmware and Stream updated together; test loop done after updates; versions recorded
+- [ ] All batteries charged (at least 3 scanner batteries; phone; power bank)
+- [ ] Logger cleared (after backup); USB drives formatted (exFAT) with space
+- [ ] Field kit: scanner in its case, logger, handle and monopod, phone, cloth, markers, flagging, DBH tape, field log, plot maps
+- [ ] Weather: dry, light wind, temperature within 0 to 40 °C
+
+### At each plot
+
+- [ ] Path walked and flagged; start/end spot chosen in an open, feature-rich place
+- [ ] Reference point markers found; IDs and planned order noted
+- [ ] Crew briefed: stay out of the scan or stand still behind trees
+- [ ] Scanner assembled; LED green; Stream connected; scan named
+- [ ] Initialization on a stable surface, hands off for about 15 s
+- [ ] Path walked slowly with loops; stems passed within 5 to 8 m
+- [ ] Flash scans at the centre and edges (about 15 s still each); numbers logged
+- [ ] Reference points recorded (foot over the marker); order logged
+- [ ] Ended at the exact start spot; scan stopped while still
+- [ ] Field log: times, duration, Flash and reference point notes, weather, issues
+- [ ] Check DBHs measured on 5 to 10 trees (if part of the QA design)
+
+### End of day
+
+- [ ] Data downloaded to USB (wait for the orange LED to stop)
+- [ ] ZIPs copied to **two** drives; file sizes checked
+- [ ] Optional: upload to Sphere XG for a quick check
+- [ ] Batteries charged
+
+### Processing
+
+- [ ] Raw ZIPs copied unchanged into `01_raw/MLS/`
+- [ ] Workflow (A: SCENE, or B: Connect → SCENE) and version recorded
+- [ ] SLAM result checked: continuous trajectory, no doubled stems or ground
+- [ ] Scans within the plot registered; report within thresholds
+- [ ] Georeferenced (rigid first); residuals and **independent checkpoint** errors recorded
+- [ ] Non-rigid used only if justified by checkpoint drift
+- [ ] Exported in the project CRS (E57 / LAZ); report archived
+- [ ] R QA: checkpoints, ULS agreement, detection rate, DBH bias and RMSE
+- [ ] Products written; processing log and QA table updated
+

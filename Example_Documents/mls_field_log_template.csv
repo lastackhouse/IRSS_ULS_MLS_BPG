@@ -1,0 +1,1 @@
+date,plot_id,scan_name,logger_zip,operator,start_time,end_time,duration_min,path_type,flash_scans,reference_points_order,wind,precip,temp_c,phenology,stream_warnings,check_dbh_trees,issues

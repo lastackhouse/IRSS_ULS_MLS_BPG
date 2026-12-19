@@ -1,0 +1,80 @@
+# (PART\*) Part II: Mobile laser scanning with the FARO Orbis Premium {-}
+
+# MLS Equipment: FARO Orbis Premium {#mls-equipment}
+
+## FARO Orbis Premium
+
+```{r orbis-specs, echo=FALSE}
+sp <- data.frame(
+  Specification = c("Scanning principle", "Range", "Point rate", "Precision (mobile / Flash)",
+                    "Field of view", "Laser", "Camera", "Flash scan", "Ingress protection",
+                    "Operating temperature", "Weight", "Battery life", "Raw data format", "GNSS"),
+  Value = c("SLAM mobile scanning plus stationary Flash scanning (GeoSLAM technology)",
+            "120 m maximum; typically 60–80 m in practice. FARO suggests staying within 50 m of features where possible",
+            "640,000 points/s",
+            "Up to 5 mm / up to 2 mm",
+            "360° horizontal × about 270–290° vertical (check the current tech sheet)",
+            "905 nm, Class 1 eye-safe",
+            "Integrated 360° camera: 28 MP in mobile scans, up to 72 MP in Flash scans (Premium)",
+            "About 15 s held still",
+            "IP54 (Premium); IP50 (standard Orbis)",
+            "0 to +40 °C (from the Orbis manual; check for the Premium)",
+            "Scanner about 2.1 kg; data logger about 0.95 kg",
+            "About 3 h continuous per battery",
+            ".geoslam plus .params inside a ZIP archive (named by start date and time)",
+            "None built in. Georeference with reference points, targets or co-registration"),
+  check.names = FALSE)
+knitr::kable(sp, caption = "Orbis Premium specifications, from FARO tech sheets and the Orbis user manual. Check the current FARO tech sheet before you buy, as specifications differ between the Orbis and Orbis Premium and between hardware revisions.")
+```
+
+::: {.rmdwarning}
+**Temperature.** The Orbis manual gives an operating range of **0 to +40 °C** and asks for non-condensing humidity. Coastal and montane forests are often near or below 0 °C with high humidity in the shoulder seasons. Avoid scanning when it is below freezing or when lenses fog up. Let the scanner adjust to outdoor temperature in its case before unpacking, so condensation does not form.
+:::
+
+## Components and accessories
+
+| Item | Purpose | Notes |
+|---|---|---|
+| Orbis Premium scanner head | Laser and camera | Keep the lens and laser window clean (soft cloth, isopropyl alcohol only if needed) |
+| Data logger | Power and storage | Worn on a strap or in a backpack. One cable connects it to the Premium head |
+| Handle / foot | Handheld use and setting the scanner on reference points | The hole in the foot centres the scanner over a survey marker |
+| Monopod or extension pole | Flash scans from above head height; reaching over understory | Raising the scanner reduces occlusion from shrubs and the operator |
+| Backpack mount | Long scans, hands-free | Check that the backpack does not block the scanner's view behind the operator. Connect 2026.0 added a colourization mask for the Premium backpack |
+| Batteries (at least 3) and charger | About 3 h per battery | Carry a spare for every 2 h of planned scanning |
+| Smartphone with FARO Stream | Control, live view, Flash scans, reference points | Use a phone with a large screen; check FARO's list of compatible models |
+| USB flash drive (exFAT/NTFS/FAT32) | Downloading data from the logger | Use a fast USB 3 drive with plenty of space |
+| Transport case | Protection | Always carry the scanner in its case between plots |
+
+### Georeferencing and plot accessories
+
+- **Survey markers** for reference points: nails with washers, PK nails or rebar caps, marked so they are easy to find.
+- **Reflective targets** (if you use the target workflow in Connect or SCENE): check the target type and size FARO currently specifies for automatic detection.
+- **GNSS survey receiver**, or a total station, to survey the reference points (Chapter \@ref(georef)).
+- **Plot centre stake**, flagging tape, a DBH tape and tree tags. Write tag numbers large enough to read in the colourized point cloud, or in Flash scan panoramas.
+
+## Orbis versus Orbis Premium
+
+| | Orbis | Orbis Premium |
+|---|---|---|
+| Camera | Separate camera module, 8 MP | Integrated 360° camera, up to 72 MP in Flash scans |
+| Cabling | Scanner, camera and data logger | One cable from scanner head to data logger |
+| Ingress protection | IP50 | IP54 |
+| SLAM and Flash | Yes | Yes |
+
+For forest work, the Premium's higher IP rating and better imagery (for reading tags and checking species) are the main advantages.
+
+## Firmware and app updates
+
+1. Update the Orbis firmware and Stream together, as FARO releases them in pairs.
+2. Update Connect and SCENE to versions that support the firmware's data format.
+3. After an update, scan a test loop at a known site with surveyed points and check accuracy before production work.
+4. Record all versions in Table \@ref(tab:versions).
+
+## Processing workstation
+
+SCENE and Connect run on Windows. For plot-scale MLS, plan for:
+
+- **CPU:** a modern 8 to 16 core processor (SLAM processing is CPU-heavy)
+- **RAM:** at least 64 GB (32 GB is the practical minimum)
+- **GPU:** a dedicated NVIDIA GPU (for SCENE visualization and some processing)
+- **Storage:** NVMe SSD. A 15 min plot scan with Flash scans and images can use several GB of raw data and tens of GB of processed projects.

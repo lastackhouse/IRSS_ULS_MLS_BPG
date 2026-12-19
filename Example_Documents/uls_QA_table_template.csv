@@ -1,0 +1,1 @@
+plot_id,date,sensor,n_checkpoints,mean_dz_m,rmse_z_m,first_return_density_m2,all_return_density_m2,ground_density_m2,coverage_ok_yn,itd_detection_rate,notes

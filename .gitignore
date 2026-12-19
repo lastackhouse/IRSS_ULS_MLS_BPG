@@ -1,0 +1,7 @@
+_book/
+*.rds
+.Rproj.user/
+.Rhistory
+*_files/
+!docs/*_files/
+_bookdown_files/

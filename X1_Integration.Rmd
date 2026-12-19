@@ -1,0 +1,52 @@
+# (PART\*) Part III: Integration, data and checklists {-}
+
+# Bringing ULS and MLS Together {#integration}
+
+ULS sees the canopy from above and MLS sees the stems from below. Each covers the other's blind spot, but they can only be combined if they share coordinates, plot IDs and timing. This chapter lists the rules both parts of the guide follow so that the two datasets fit together.
+
+## Shared conventions
+
+| Item | Rule |
+|---|---|
+| Plot IDs | Identical in ULS, MLS, field data and file names |
+| CRS | One horizontal and vertical CRS for the whole project (for example EPSG:3157 + EPSG:6647), with the epoch recorded |
+| Control | ULS checkpoints and MLS reference points use the **same surveyed markers** wherever possible |
+| Timing | ULS and MLS of the same plot within the same season, and the same phenology (leaf-on or leaf-off) |
+| Folder structure | One project tree with `ULS/` and `MLS/` subfolders (Chapter \@ref(data-management)) |
+| QA table | One table, one row per plot per dataset |
+
+## Recommended order of work
+
+1. **Survey control and checkpoints** at each site (Chapters \@ref(positioning) and \@ref(georef)).
+2. **Fly ULS** over the whole site or plot cluster with buffers (Part I).
+3. **Scan each plot with MLS** (Part II), recording reference points on the shared markers.
+4. **Process ULS** in DJI Terra, then run QA in R. This produces the reference DTM and canopy surface.
+5. **Process MLS** in SCENE and georeference with the surveyed points.
+6. **Check MLS against ULS:** compare DTMs, and check stems against the ULS point cloud. If needed, refine the MLS with ICP co-registration to ULS (Section \@ref(georef)).
+7. **Correct field stem maps** to the MLS stem positions (Chapter \@ref(mls-qaqc)).
+8. **Derive combined tree attributes:** DBH, stem position and form from MLS; height and crown from ULS.
+
+## Checks between datasets
+
+```{r integration-checks, echo=FALSE}
+ic <- data.frame(
+  Check = c("DTM difference (MLS − ULS) inside the plot", "Stem positions: MLS vs ULS treetops (vertical trees)",
+            "Tree height: ULS vs MLS", "Field stem map vs MLS stems"),
+  Target = c("Mean ≤ 5 cm, SD ≤ 10 cm", "Median offset ≤ 0.5 m (tops lean, so use only near-vertical conifers)",
+             "MLS lower for tall trees; use ULS height", "After correction, position RMSE ≤ 0.3 m"),
+  `If it fails` = c("Check the vertical datum and geoid on both; check MLS reference point heights",
+                    "Check MLS georeferencing (swapped reference point IDs, drift)",
+                    "Expected; do not use MLS height for trees taller than about 15–20 m without checking",
+                    "Apply a 2D rigid transform from matched pairs to the field map"),
+  check.names = FALSE)
+knitr::kable(ic, caption = "Checks between ULS and MLS for each plot.")
+```
+
+## Fusing the point clouds
+
+For tree-level modelling (crown shape, QSM, biomass):
+
+1. Clip both clouds to the plot plus buffer.
+2. Thin the MLS to 1 to 2 cm to roughly match local ULS density in the crown. Keep full density below 3 m for stems.
+3. Merge them (for example `rbind` of `LAS` objects in `lidR`, or merge in CloudCompare). Keep a `source` attribute (ULS = 1, MLS = 2) so each point's origin is known.
+4. Segment trees on the merged cloud, or segment stems in MLS and crowns in ULS and join them by stem position.
